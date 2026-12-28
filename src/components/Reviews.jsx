@@ -7,6 +7,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const REVIEWS_STORAGE_KEY = 'hari_dental_reviews';
 const MAX_REVIEWS = 3;
+const GOOGLE_RATING_BASE = 4.9;
+const GOOGLE_REVIEWS_COUNT = 215;
 
 const INITIAL_GOOGLE_REVIEWS = [
   {
@@ -91,10 +93,18 @@ export default function Reviews({ lang, t }) {
     return () => ctx.revert();
   }, [lang]);
 
-  const averageRating = useMemo(() => {
-    if (reviews.length === 0) return null;
-    const sum = reviews.reduce((acc, item) => acc + Number(item.rating || 0), 0);
-    return (sum / reviews.length).toFixed(1);
+  const { averageRating, totalReviewsCount } = useMemo(() => {
+    const userSubmitted = reviews.filter(
+      (item) => item.id !== 'google-1' && item.id !== 'google-2'
+    );
+    const totalCount = GOOGLE_REVIEWS_COUNT + userSubmitted.length;
+    const weightedSum =
+      GOOGLE_RATING_BASE * GOOGLE_REVIEWS_COUNT +
+      userSubmitted.reduce((acc, item) => acc + Number(item.rating || 0), 0);
+    return {
+      averageRating: (weightedSum / totalCount).toFixed(1),
+      totalReviewsCount: totalCount,
+    };
   }, [reviews]);
 
   const handleSubmit = (event) => {
@@ -166,10 +176,10 @@ export default function Reviews({ lang, t }) {
                 {t.reviews.summaryLabel}
               </p>
               <p className="font-heading text-2xl font-bold text-teal-dark">
-                {averageRating ? `${averageRating} / 5` : '—'}
+                {averageRating} / 5
                 <span className="ml-2 font-sans text-sm font-medium text-ink/70">
-                  ({reviews.length}{' '}
-                  {reviews.length === 1
+                  ({totalReviewsCount}{' '}
+                  {totalReviewsCount === 1
                     ? t.reviews.singleReviewLabel
                     : t.reviews.reviewsCountLabel}
                   )
