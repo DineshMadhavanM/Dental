@@ -53,6 +53,15 @@ export const content = {
       title: 'About Hari Multi Specialty Dental Clinic',
       p1: 'At Hari Multi Specialty Dental Clinic, we believe visiting the dentist should feel calm, clear, and comfortable. Whether you need a routine check-up or specialized treatment, we take the time to understand your concern.',
       p2: 'Before starting any procedure, we explain every option in simple language so you and your family can make confident decisions about your dental health.',
+      doctorEyebrow: 'Meet Our Doctor',
+      doctorName: 'Dr. Saranya Hari, BDS, FME, MBA (Hospital Management)',
+      doctorRole:
+        'Founder & Chief Dental Surgeon – Hari Multi-Speciality Dental Clinic',
+      stats: [
+        { value: '12+', label: 'Years of Experience in Practice' },
+        { value: '8,000+', label: 'Patients Served' },
+        { value: '3', label: 'Dental Chairs' },
+      ],
     },
     services: {
       title: 'Our Dental Services',
@@ -210,6 +219,15 @@ export const content = {
       title: 'ஹரி மல்டி ஸ்பெஷாலிட்டி டென்டல் கிளினிக் பற்றி',
       p1: 'பல் மருத்துவமனைக்கு வருவது பயமின்றி, நிம்மதியாகவும் தெளிவாகவும் இருக்க வேண்டும் என்பதே எங்கள் நோக்கம். சாதாரண பரிசோதனையானாலும், சிறப்பு சிகிச்சையானாலும், உங்கள் பிரச்சனையைப் பொறுமையுடன் கேட்டு சிகிச்சை அளிக்கிறோம்.',
       p2: 'எந்தவொரு சிகிச்சையையும் தொடங்குவதற்கு முன், அதைப் பற்றிய விவரங்களை எளிய மொழியில் விளக்குகிறோம். இதனால் நீங்களும் உங்கள் குடும்பத்தினரும் நம்பிக்கையுடன் முடிவெடுக்க முடியும்.',
+      doctorEyebrow: 'எங்கள் மருத்துவரை சந்தியுங்கள்',
+      doctorName: 'Dr. சரண்யா ஹரி, BDS, FME, MBA (Hospital Management)',
+      doctorRole:
+        'நிறுவனர் & தலைமை பல் அறுவை சிகிச்சை மருத்துவர் – ஹரி மல்டி ஸ்பெஷாலிட்டி டென்டல் கிளினிக்',
+      stats: [
+        { value: '12+', label: 'ஆண்டுகள் மருத்துவ அனுபவம்' },
+        { value: '8,000+', label: 'பயனடைந்த நோயாளிகள்' },
+        { value: '3', label: 'நவீன பல் சிகிச்சை இருக்கைகள்' },
+      ],
     },
     services: {
       title: 'எங்கள் பல் மருத்துவ சேவைகள்',

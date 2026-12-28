@@ -10,7 +10,7 @@ export const clinicConfig = {
     en: 'Periyakulam, Tamil Nadu',
     ta: 'பெரியகுளம், தமிழ்நாடு',
   },
-  doctor: '[Doctor Name & Qualification]',
+  doctor: 'Dr. Saranya Hari, BDS, FME, MBA (Hospital Management)',
   address: '[Full Clinic Address, Landmark, City, PIN]',
   phone: '[Phone Number]',
   whatsappNumber: '[Phone Number]',
@@ -23,6 +23,7 @@ export const clinicConfig = {
     heroImage: '/images/hero-dental.jpg',
     clinicImage: '/images/clinic-interior.jpg',
     careImage: '/images/care-aesthetic.jpg',
+    doctorImage: '/images/dr-saranya-hari.jpg',
     ageImages: {
       children: '/images/age-children.jpg',
       teens: '/images/age-teens.jpg',
