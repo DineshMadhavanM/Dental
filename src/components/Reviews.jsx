@@ -7,6 +7,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 const REVIEWS_STORAGE_KEY = 'hari_dental_reviews';
 
+const INITIAL_GOOGLE_REVIEWS = [
+  {
+    id: 'google-1',
+    name: 'Google Review',
+    treatment: '',
+    rating: 5,
+    comment:
+      'Hari Multi-speciality Dental Clinic is an exceptional facility that exceeds expectations in dental care. With state-of-the-art equipment and a highly skilled team, they ensure a comfortable and efficient experience for every patient. The clinic offers a wide range of services, from routine check-ups to advanced treatments. The staff\'s professionalism and dedication to patient comfort are commendable. I highly recommend Hari Multi-speciality Dental Clinic for anyone seeking top-notch dental care!',
+    createdAt: 'Google • 5.0 ★',
+  },
+  {
+    id: 'google-2',
+    name: 'Google Review',
+    treatment: '',
+    rating: 5,
+    comment:
+      'I had a good experience at the Hari Dental clinic. The doctors were friendly, caring and explained the treatment clearly. I am satisfied with the treatment and service.',
+    createdAt: 'Google • 5.0 ★',
+  },
+];
+
 export default function Reviews({ lang, t }) {
   const sectionRef = useRef(null);
   const contentRef = useRef(null);
@@ -15,9 +36,15 @@ export default function Reviews({ lang, t }) {
     try {
       const saved = window.localStorage.getItem(REVIEWS_STORAGE_KEY);
       const parsed = saved ? JSON.parse(saved) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        const userReviews = parsed.filter(
+          (r) => r.id !== 'google-1' && r.id !== 'google-2'
+        );
+        return [...userReviews, ...INITIAL_GOOGLE_REVIEWS];
+      }
+      return INITIAL_GOOGLE_REVIEWS;
     } catch {
-      return [];
+      return INITIAL_GOOGLE_REVIEWS;
     }
   });
 
