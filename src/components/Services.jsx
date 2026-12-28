@@ -95,11 +95,14 @@ export default function Services({ lang, t, onEnquireService }) {
       className="overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 max-w-2xl lg:mb-14">
+        <div className="mb-10 max-w-3xl lg:mb-14">
           <h2 className="font-heading text-3xl font-bold text-teal-dark sm:text-4xl lg:text-5xl">
             {t.services.title}
           </h2>
           <div className="mt-4 h-1 w-16 rounded-full bg-gold-accent" />
+          <p className="mt-4 text-base leading-relaxed text-ink/80 sm:text-lg">
+            {t.services.subtitle}
+          </p>
         </div>
       </div>
 
@@ -132,6 +135,19 @@ export default function Services({ lang, t, onEnquireService }) {
                 <p className="mt-3 text-base leading-relaxed text-ink/80 sm:text-lg">
                   {service.description}
                 </p>
+
+                {service.keywords && (
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {service.keywords.map((kw) => (
+                      <span
+                        key={kw}
+                        className="rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-teal-dark shadow-2xs"
+                      >
+                        {kw}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <button

@@ -175,6 +175,23 @@ export default function CareByAge({ lang, t }) {
                   >
                     {card.line}
                   </p>
+
+                  {card.tags && (
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {card.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                            isDark
+                              ? 'bg-white/12 text-mint-light'
+                              : 'bg-mint-light text-teal-primary'
+                          }`}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </article>
             );

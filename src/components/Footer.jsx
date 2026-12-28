@@ -10,6 +10,9 @@ export default function Footer({ lang, t }) {
         <p className="mt-2.5 text-base text-mint-light/85 sm:text-lg">
           {t.footer.tagline}
         </p>
+        <p className="mt-3 text-xs font-medium tracking-wide text-gold-accent/90 sm:text-sm">
+          {t.footer.clinicalNote}
+        </p>
         <p className="mt-6 text-sm text-white/65">
           {t.footer.copyright}
         </p>

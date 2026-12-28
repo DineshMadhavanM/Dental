@@ -51,6 +51,9 @@ export default function Contact({ lang, t, onOpenWhatsApp }) {
             {t.contact.title}
           </h2>
           <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-gold-accent" />
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink/80 sm:text-lg">
+            {t.contact.subtitle}
+          </p>
         </div>
 
         <div className="grid gap-8 rounded-3xl border border-teal-primary/12 bg-white p-6 shadow-lg shadow-teal-primary/5 sm:p-10 lg:grid-cols-12 lg:items-center">

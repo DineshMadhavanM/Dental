@@ -66,11 +66,14 @@ export default function WhyChooseUs({ lang, t }) {
       className="bg-teal-dark py-16 text-white sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 max-w-2xl lg:mb-12">
+        <div className="mb-10 max-w-3xl lg:mb-12">
           <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
             {t.whyUs.title}
           </h2>
           <div className="mt-4 h-1 w-16 rounded-full bg-gold-accent" />
+          <p className="mt-4 text-base leading-relaxed text-white/80 sm:text-lg">
+            {t.whyUs.subtitle}
+          </p>
         </div>
 
         <div className="grid items-center gap-8 lg:grid-cols-12">
@@ -86,7 +89,12 @@ export default function WhyChooseUs({ lang, t }) {
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold-accent text-sm font-bold text-teal-dark">
                   {item.number}
                 </span>
-                <h3 className="font-heading mt-5 text-xl font-bold text-white sm:text-2xl">
+                {item.tag && (
+                  <p className="mt-4 text-xs font-semibold tracking-wider text-gold-accent uppercase">
+                    {item.tag}
+                  </p>
+                )}
+                <h3 className="font-heading mt-2 text-xl font-bold text-white sm:text-2xl">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-base leading-relaxed text-white/80 sm:text-lg">

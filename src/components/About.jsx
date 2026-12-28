@@ -142,6 +142,9 @@ export default function About({ lang, t }) {
             <p className="mt-5 text-lg leading-relaxed text-ink/85 sm:text-xl">
               {t.about.p2}
             </p>
+            <p className="mt-5 text-base leading-relaxed text-ink/80 sm:text-lg">
+              {t.about.p3}
+            </p>
           </div>
 
           {/* Clinic Photo with Scroll Reveal & Parallax */}
@@ -189,6 +192,19 @@ export default function About({ lang, t }) {
               </p>
 
               <div className="mt-4 h-1 w-16 rounded-full bg-gold-accent" />
+
+              {t.about.doctorSpecialties && (
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {t.about.doctorSpecialties.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-teal-primary/15 bg-mint-light/70 px-3.5 py-1 text-xs font-semibold text-teal-dark"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              )}
 
               {/* Stats Grid */}
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">

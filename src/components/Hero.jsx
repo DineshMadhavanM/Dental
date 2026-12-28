@@ -174,6 +174,17 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
               <ArrowRight className="h-5 w-5 text-teal-primary" />
             </a>
           </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
+            {t.hero.highlights.map((item) => (
+              <span
+                key={item}
+                className="rounded-full border border-teal-primary/15 bg-white/85 px-3.5 py-1 text-xs font-semibold text-teal-dark shadow-2xs"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
         </div>
 
         {/* Right Animated AI Visual Column */}
