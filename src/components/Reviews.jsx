@@ -6,6 +6,7 @@ import { Star, MessageSquareQuote, Send, CheckCircle2 } from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger);
 
 const REVIEWS_STORAGE_KEY = 'hari_dental_reviews';
+const MAX_REVIEWS = 3;
 
 const INITIAL_GOOGLE_REVIEWS = [
   {
@@ -37,10 +38,7 @@ export default function Reviews({ lang, t }) {
       const saved = window.localStorage.getItem(REVIEWS_STORAGE_KEY);
       const parsed = saved ? JSON.parse(saved) : [];
       if (Array.isArray(parsed) && parsed.length > 0) {
-        const userReviews = parsed.filter(
-          (r) => r.id !== 'google-1' && r.id !== 'google-2'
-        );
-        return [...userReviews, ...INITIAL_GOOGLE_REVIEWS];
+        return parsed.slice(-MAX_REVIEWS);
       }
       return INITIAL_GOOGLE_REVIEWS;
     } catch {
@@ -122,7 +120,8 @@ export default function Reviews({ lang, t }) {
       ),
     };
 
-    setReviews((prev) => [newReview, ...prev]);
+    // FIFO queue: keep at most MAX_REVIEWS (3), dropping the oldest first
+    setReviews((prev) => [...prev, newReview].slice(-MAX_REVIEWS));
     setName('');
     setTreatment('');
     setRating(5);
@@ -328,7 +327,7 @@ export default function Reviews({ lang, t }) {
               </div>
             ) : (
               <div className="grid gap-4 sm:grid-cols-2">
-                {reviews.map((item) => (
+                {[...reviews].reverse().map((item) => (
                   <article
                     key={item.id}
                     className="flex flex-col justify-between rounded-3xl border border-teal-primary/12 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
