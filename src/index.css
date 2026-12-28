@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal-primary: #0f766e;
+  --color-teal-dark: #083f3c;
+  --color-mint-light: #eef8f6;
+  --color-gold-accent: #c9a45c;
+  --color-ink: #1e293b;
+
+  --font-en-heading: "Playfair Display", Georgia, serif;
+  --font-en-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-ta-heading: "Noto Serif Tamil", "Playfair Display", serif;
+  --font-ta-body: "Noto Sans Tamil", "Manrope", sans-serif;
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    font-size: 16px;
+  }
+
+  @media (min-width: 1280px) {
+    html {
+      font-size: 17.5px;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    color: #1e293b;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    letter-spacing: -0.02em;
+  }
+
+  body ::selection {
+    background-color: rgb(15 118 110 / 0.15);
+    color: #083f3c;
+  }
+
+  html[lang="en"] body {
+    font-family: var(--font-en-body);
+  }
+
+  html[lang="ta"] body {
+    font-family: var(--font-ta-body);
+  }
+
+  html[lang="en"] h1,
+  html[lang="en"] h2,
+  html[lang="en"] h3,
+  html[lang="en"] .font-heading {
+    font-family: var(--font-en-heading);
+  }
+
+  html[lang="ta"] h1,
+  html[lang="ta"] h2,
+  html[lang="ta"] h3,
+  html[lang="ta"] .font-heading {
+    font-family: var(--font-ta-heading);
+  }
+}
+
+/* Hide scrollbar for mobile horizontal swipe container while keeping swipeability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,149 @@
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  UserRound,
+  MessageCircle,
+  CalendarCheck,
+} from 'lucide-react';
+import { clinicConfig, getPhoneHref } from '../config/clinic';
+
+export default function Contact({ lang, t, onOpenWhatsApp }) {
+  const phoneHref = getPhoneHref();
+
+  const details = [
+    {
+      icon: UserRound,
+      label: t.contact.labels.doctor,
+      value: clinicConfig.doctor,
+    },
+    {
+      icon: MapPin,
+      label: t.contact.labels.address,
+      value: clinicConfig.address,
+    },
+    {
+      icon: Phone,
+      label: t.contact.labels.phone,
+      value: clinicConfig.phone,
+    },
+    {
+      icon: Mail,
+      label: t.contact.labels.email,
+      value: clinicConfig.email,
+    },
+    {
+      icon: Clock,
+      label: t.contact.labels.hours,
+      value: clinicConfig.workingHours,
+    },
+  ];
+
+  return (
+    <section
+      id="contact"
+      className="bg-mint-light/65 py-16 sm:py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 text-center lg:mb-12">
+          <h2 className="font-heading text-3xl font-bold text-teal-dark sm:text-4xl lg:text-5xl">
+            {t.contact.title}
+          </h2>
+          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-gold-accent" />
+        </div>
+
+        <div className="grid gap-8 rounded-3xl border border-teal-primary/12 bg-white p-6 shadow-lg shadow-teal-primary/5 sm:p-10 lg:grid-cols-12 lg:items-center">
+          {/* Doctor Portrait Card (replace with verified doctor photo in clinicConfig when available) */}
+          <div className="lg:col-span-4">
+            <div
+              role="img"
+              aria-label={
+                lang === 'en'
+                  ? clinicConfig.placeholders.doctorPhoto.labelEn
+                  : clinicConfig.placeholders.doctorPhoto.labelTa
+              }
+              className="mx-auto flex aspect-square max-w-75 flex-col items-center justify-center rounded-3xl border border-teal-primary/15 bg-linear-to-b from-mint-light to-white p-8 text-center shadow-inner"
+            >
+              <div className="flex h-24 w-24 items-center justify-center rounded-full bg-teal-dark text-gold-accent shadow-md">
+                <UserRound className="h-12 w-12" />
+              </div>
+              <p className="font-heading mt-5 text-lg font-bold text-teal-dark">
+                {clinicConfig.doctor}
+              </p>
+              <p className="mt-1.5 text-sm font-medium text-teal-primary">
+                {clinicConfig.clinicName[lang]}
+              </p>
+            </div>
+          </div>
+
+          {/* Clinic Details & Actions */}
+          <div className="lg:col-span-8">
+            <dl className="grid gap-4 sm:grid-cols-2">
+              {details.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.label}
+                    className="flex items-start gap-3 rounded-2xl bg-mint-light/50 p-4"
+                  >
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-teal-primary shadow-xs">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <dt className="text-xs font-semibold tracking-wide text-teal-primary uppercase">
+                        {item.label}
+                      </dt>
+                      <dd className="mt-1 wrap-break-word text-sm font-medium text-ink sm:text-base">
+                        {item.value}
+                      </dd>
+                    </div>
+                  </div>
+                );
+              })}
+            </dl>
+
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <button
+                type="button"
+                onClick={onOpenWhatsApp}
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-teal-primary px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-dark"
+              >
+                <CalendarCheck className="h-4 w-4 text-gold-accent" />
+                <span>{t.contact.actions.book}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenWhatsApp}
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#128c7e] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#075e54]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>{t.contact.actions.whatsapp}</span>
+              </button>
+
+              {phoneHref ? (
+                <a
+                  href={phoneHref}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-teal-primary/25 bg-white px-6 py-3 text-sm font-semibold text-teal-dark transition-colors hover:bg-mint-light"
+                >
+                  <Phone className="h-4 w-4 text-teal-primary" />
+                  <span>{t.contact.actions.call}</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onOpenWhatsApp}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-teal-primary/25 bg-white px-6 py-3 text-sm font-semibold text-teal-dark transition-colors hover:bg-mint-light"
+                >
+                  <Phone className="h-4 w-4 text-teal-primary" />
+                  <span>{t.contact.actions.call}</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

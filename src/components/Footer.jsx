@@ -1,0 +1,19 @@
+import { clinicConfig } from '../config/clinic';
+
+export default function Footer({ lang, t }) {
+  return (
+    <footer className="border-t border-teal-primary/10 bg-teal-dark py-12 text-white">
+      <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+        <p className="font-heading text-xl font-semibold text-white sm:text-2xl">
+          {clinicConfig.clinicName[lang]}
+        </p>
+        <p className="mt-2.5 text-base text-mint-light/85 sm:text-lg">
+          {t.footer.tagline}
+        </p>
+        <p className="mt-6 text-sm text-white/65">
+          {t.footer.copyright}
+        </p>
+      </div>
+    </footer>
+  );
+}

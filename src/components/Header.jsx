@@ -1,0 +1,164 @@
+import { useState } from 'react';
+import { Menu, X, CalendarCheck } from 'lucide-react';
+import { clinicConfig } from '../config/clinic';
+
+export default function Header({ lang, onToggleLang, t, onOpenWhatsApp }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = [
+    { href: '#home', label: t.menu.home },
+    { href: '#about', label: t.menu.about },
+    { href: '#services', label: t.menu.services },
+    { href: '#why-us', label: t.menu.whyUs },
+    { href: '#contact', label: t.menu.contact },
+  ];
+
+  const handleNavClick = () => {
+    setMobileOpen(false);
+  };
+
+  return (
+    <header className="sticky top-0 z-40 px-3 pt-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-360 rounded-full border border-teal-primary/12 bg-white/95 px-5 py-4 shadow-xl shadow-teal-dark/8 backdrop-blur-md sm:px-8">
+        <div className="flex items-center justify-between gap-4">
+          {/* Brand */}
+          <a
+            href="#home"
+            className="flex min-w-0 items-center gap-3.5 text-teal-dark focus:outline-none"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-mint-light text-teal-primary shadow-xs">
+              <svg
+                viewBox="0 0 32 32"
+                className="h-6.5 w-6.5"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M7 18c2.5 4.2 5.6 6 9 6s6.5-1.8 9-6"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+                <circle cx="11.5" cy="11.5" r="1.5" fill="#c9a45c" />
+                <circle cx="20.5" cy="11.5" r="1.5" fill="#c9a45c" />
+              </svg>
+            </span>
+            <span className="font-heading truncate text-base font-bold tracking-tight sm:text-xl lg:text-2xl">
+              {clinicConfig.clinicName[lang]}
+            </span>
+          </a>
+
+          {/* Desktop Nav */}
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-5 2xl:gap-7 xl:flex"
+          >
+            {navItems.map((item, idx) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`whitespace-nowrap py-1 text-base font-semibold transition-colors ${
+                  idx === 0
+                    ? 'border-b-2 border-teal-primary text-teal-primary'
+                    : 'text-ink/80 hover:text-teal-primary'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Right Controls */}
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3.5">
+            {/* Language Toggle */}
+            <div
+              role="group"
+              aria-label="Language switch"
+              className="inline-flex items-center rounded-full border border-teal-primary/20 bg-mint-light p-1 text-xs font-semibold sm:text-sm"
+            >
+              <button
+                type="button"
+                onClick={() => onToggleLang('en')}
+                className={`cursor-pointer rounded-full px-3.5 py-1.5 transition-colors ${
+                  lang === 'en'
+                    ? 'bg-teal-primary text-white shadow-xs'
+                    : 'text-teal-dark hover:text-teal-primary'
+                }`}
+              >
+                English
+              </button>
+              <span className="px-0.5 text-teal-primary/40" aria-hidden="true">
+                |
+              </span>
+              <button
+                type="button"
+                onClick={() => onToggleLang('ta')}
+                className={`cursor-pointer rounded-full px-3.5 py-1.5 transition-colors ${
+                  lang === 'ta'
+                    ? 'bg-teal-primary text-white shadow-xs'
+                    : 'text-teal-dark hover:text-teal-primary'
+                }`}
+              >
+                தமிழ்
+              </button>
+            </div>
+
+            {/* Desktop Book Button */}
+            <button
+              type="button"
+              onClick={onOpenWhatsApp}
+              className="hidden cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-teal-primary px-7 py-3 text-base font-semibold text-white shadow-md shadow-teal-primary/20 transition-all hover:bg-teal-dark lg:inline-flex"
+            >
+              <CalendarCheck className="h-5 w-5 text-gold-accent" />
+              <span>{t.menu.book}</span>
+            </button>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-teal-primary/15 bg-white text-teal-dark xl:hidden"
+            >
+              {mobileOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile / Tablet Dropdown Menu */}
+      {mobileOpen && (
+        <div className="mx-auto mt-2 max-w-7xl rounded-3xl border border-teal-primary/10 bg-white/98 p-4 shadow-xl backdrop-blur-md xl:hidden">
+          <nav aria-label="Mobile" className="flex flex-col gap-1.5">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={handleNavClick}
+                className="rounded-xl px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-mint-light hover:text-teal-primary"
+              >
+                {item.label}
+              </a>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenWhatsApp();
+              }}
+              className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-teal-primary px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-dark"
+            >
+              <CalendarCheck className="h-4 w-4 text-gold-accent" />
+              <span>{t.menu.book}</span>
+            </button>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
