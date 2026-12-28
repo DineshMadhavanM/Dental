@@ -12,13 +12,13 @@ export const clinicConfig = {
   },
   doctor: 'Dr. Saranya Hari, BDS, FME, MBA (Hospital Management)',
   address: '[Full Clinic Address, Landmark, City, PIN]',
-  phone: '[Phone Number]',
-  whatsappNumber: '[Phone Number]',
+  phone: '+91 97917 07173',
+  whatsappNumber: '919791707173',
   email: '[Clinic Email Address]',
   workingHours: '[Days & Timings]',
   // Set to a real E.164 digits-only string (e.g. '919876543210') once verified.
   // While placeholder is active, WhatsApp/Call actions display a friendly notice instead of dialing a fake number.
-  isPhoneConfigured: false,
+  isPhoneConfigured: true,
   media: {
     heroImage: '/images/hero-dental.jpg',
     clinicImage: '/images/clinic-interior.jpg',
