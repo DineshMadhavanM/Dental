@@ -11,11 +11,11 @@ export const clinicConfig = {
     ta: 'பெரியகுளம், தமிழ்நாடு',
   },
   doctor: 'Dr. Saranya Hari, BDS, FME, MBA (Hospital Management)',
-  address: '[Full Clinic Address, Landmark, City, PIN]',
+  address: 'Cumbum Main Road, Thandu Palayam, Periyakulam, Tamil Nadu 625601',
   phone: '+91 97917 07173',
   whatsappNumber: '919791707173',
   email: '[Clinic Email Address]',
-  workingHours: '[Days & Timings]',
+  workingHours: 'Mon - Sat: 10:00 AM - 1:30 PM, 5:00 PM - 9:00 PM | Sunday: Holiday',
   // Set to a real E.164 digits-only string (e.g. '919876543210') once verified.
   // While placeholder is active, WhatsApp/Call actions display a friendly notice instead of dialing a fake number.
   isPhoneConfigured: true,
