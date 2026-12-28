@@ -66,6 +66,22 @@ export default function Services({ lang, t, onEnquireService }) {
     mm.add('(max-width: 1023px)', () => {
       if (trackRef.current) {
         gsap.set(trackRef.current, { clearProps: 'transform' });
+        gsap.fromTo(
+          trackRef.current,
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            force3D: true,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 82%',
+              once: true,
+            },
+          }
+        );
       }
     });
 
@@ -91,14 +107,14 @@ export default function Services({ lang, t, onEnquireService }) {
           Desktop: horizontal track driven by vertical scroll. */}
       <div
         ref={trackRef}
-        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:gap-6 sm:px-6 lg:w-max lg:overflow-visible lg:px-8 lg:pb-0"
+        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-4 pb-4 sm:gap-6 sm:px-6 lg:w-max lg:overflow-visible lg:px-8 lg:pb-0"
       >
         {t.services.items.map((service, index) => {
           const Icon = serviceIcons[index % serviceIcons.length];
           return (
             <article
               key={service.id}
-              className="flex w-[84vw] shrink-0 snap-start flex-col justify-between rounded-3xl border border-teal-primary/12 bg-mint-light/55 p-7 shadow-sm transition-shadow hover:shadow-md sm:w-96 sm:p-8 lg:w-104"
+              className="flex w-[84vw] shrink-0 snap-start flex-col justify-between rounded-3xl border border-teal-primary/12 bg-mint-light/55 p-7 shadow-sm transition-all duration-200 hover:shadow-md active:scale-[0.985] sm:w-96 sm:p-8 lg:w-104 lg:active:scale-100"
             >
               <div>
                 <div className="flex items-center justify-between">

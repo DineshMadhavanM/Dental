@@ -18,7 +18,9 @@ export default function About({ lang, t }) {
 
     if (prefersReducedMotion) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 768px)', () => {
       gsap.fromTo(
         textRef.current,
         { x: -36, opacity: 0 },
@@ -26,7 +28,8 @@ export default function About({ lang, t }) {
           x: 0,
           opacity: 1,
           duration: 0.75,
-          ease: 'power2.out',
+          force3D: true,
+          ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top 78%',
@@ -42,7 +45,8 @@ export default function About({ lang, t }) {
           x: 0,
           opacity: 1,
           duration: 0.8,
-          ease: 'power2.out',
+          force3D: true,
+          ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top 78%',
@@ -50,26 +54,52 @@ export default function About({ lang, t }) {
           },
         }
       );
+    });
 
+    mm.add('(max-width: 767px)', () => {
+      gsap.fromTo(
+        [textRef.current, imageWrapRef.current],
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.15,
+          force3D: true,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 84%',
+            once: true,
+          },
+        }
+      );
+    });
+
+    const ctx = gsap.context(() => {
       if (imageRef.current) {
         gsap.fromTo(
           imageRef.current,
-          { scale: 1.1 },
+          { scale: 1.08 },
           {
             scale: 1,
             ease: 'none',
+            force3D: true,
             scrollTrigger: {
               trigger: sectionRef.current,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.8,
+              scrub: 1,
             },
           }
         );
       }
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, [lang]);
 
   return (

@@ -107,7 +107,7 @@ export default function Contact({ lang, t, onOpenWhatsApp }) {
               <button
                 type="button"
                 onClick={onOpenWhatsApp}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-teal-primary px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-dark"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-teal-primary px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-teal-dark active:scale-95"
               >
                 <CalendarCheck className="h-4 w-4 text-gold-accent" />
                 <span>{t.contact.actions.book}</span>
@@ -116,7 +116,7 @@ export default function Contact({ lang, t, onOpenWhatsApp }) {
               <button
                 type="button"
                 onClick={onOpenWhatsApp}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#128c7e] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#075e54]"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#128c7e] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#075e54] active:scale-95"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>{t.contact.actions.whatsapp}</span>
@@ -125,7 +125,7 @@ export default function Contact({ lang, t, onOpenWhatsApp }) {
               {phoneHref ? (
                 <a
                   href={phoneHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-teal-primary/25 bg-white px-6 py-3 text-sm font-semibold text-teal-dark transition-colors hover:bg-mint-light"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-teal-primary/25 bg-white px-6 py-3.5 text-sm font-semibold text-teal-dark transition-all hover:bg-mint-light active:scale-95"
                 >
                   <Phone className="h-4 w-4 text-teal-primary" />
                   <span>{t.contact.actions.call}</span>
@@ -134,7 +134,7 @@ export default function Contact({ lang, t, onOpenWhatsApp }) {
                 <button
                   type="button"
                   onClick={onOpenWhatsApp}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-teal-primary/25 bg-white px-6 py-3 text-sm font-semibold text-teal-dark transition-colors hover:bg-mint-light"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-teal-primary/25 bg-white px-6 py-3.5 text-sm font-semibold text-teal-dark transition-all hover:bg-mint-light active:scale-95"
                 >
                   <Phone className="h-4 w-4 text-teal-primary" />
                   <span>{t.contact.actions.call}</span>

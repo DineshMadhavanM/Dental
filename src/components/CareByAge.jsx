@@ -74,20 +74,23 @@ export default function CareByAge({ lang, t }) {
 
     mm.add('(max-width: 1023px)', () => {
       const cards = cardsRef.current.filter(Boolean);
-      cards.forEach((card) => {
+      cards.forEach((card, idx) => {
         gsap.set(card, { clearProps: 'all' });
         gsap.fromTo(
           card,
-          { y: 24, opacity: 0 },
+          { y: 28, scale: 0.96, opacity: 0 },
           {
             y: 0,
+            scale: 1,
             opacity: 1,
-            duration: 0.6,
-            ease: 'power2.out',
+            duration: 0.65,
+            force3D: true,
+            ease: 'power3.out',
             scrollTrigger: {
               trigger: card,
               start: 'top 88%',
               once: true,
+              onEnter: () => setActiveIndex(idx),
             },
           }
         );
@@ -130,7 +133,7 @@ export default function CareByAge({ lang, t }) {
                 ref={(el) => {
                   cardsRef.current[index] = el;
                 }}
-                className={`grid overflow-hidden rounded-3xl border shadow-md sm:grid-cols-12 lg:absolute lg:inset-x-0 lg:top-0 lg:h-92 lg:shadow-xl ${cardThemes[index]}`}
+                className={`grid overflow-hidden rounded-3xl border shadow-md transition-transform duration-200 active:scale-[0.985] sm:grid-cols-12 lg:absolute lg:inset-x-0 lg:top-0 lg:h-92 lg:shadow-xl lg:active:scale-100 ${cardThemes[index]}`}
                 style={{ zIndex: index + 1 }}
               >
                 {/* Age Group Portrait */}
@@ -178,21 +181,31 @@ export default function CareByAge({ lang, t }) {
           })}
         </div>
 
-        {/* Desktop Age Progress Pills (clickable) */}
-        <div className="mx-auto mt-8 hidden max-w-2xl items-center justify-center gap-2 rounded-full border border-teal-primary/12 bg-mint-light/70 p-2 lg:flex">
+        {/* Responsive Age Progress Pills (clickable on both mobile and desktop) */}
+        <div className="mx-auto mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-1.5 rounded-3xl border border-teal-primary/12 bg-mint-light/70 p-1.5 sm:rounded-full sm:gap-2 sm:p-2">
           {t.careByAge.cards.map((card, index) => (
             <button
               key={card.id}
               type="button"
               onClick={() => {
+                setActiveIndex(index);
                 const st = scrollTriggerRef.current;
-                if (!st) return;
-                const targetScroll =
-                  st.start +
-                  (index / (t.careByAge.cards.length - 1)) * (st.end - st.start);
-                window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+                if (st && window.innerWidth >= 1024) {
+                  const targetScroll =
+                    st.start +
+                    (index / (t.careByAge.cards.length - 1)) *
+                      (st.end - st.start);
+                  window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+                } else {
+                  const cardEl = cardsRef.current[index];
+                  if (cardEl) {
+                    const top =
+                      cardEl.getBoundingClientRect().top + window.scrollY - 88;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                  }
+                }
               }}
-              className={`cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition-all ${
+              className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all active:scale-95 sm:px-5 sm:py-2 sm:text-sm ${
                 activeIndex === index
                   ? 'bg-teal-primary text-white shadow-xs'
                   : 'text-teal-dark/75 hover:text-teal-primary'
