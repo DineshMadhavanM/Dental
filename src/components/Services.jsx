@@ -136,9 +136,7 @@ export default function Services({ lang, t, onEnquireService }) {
 
               <button
                 type="button"
-                onClick={() =>
-                  onEnquireService?.(`${t.services.enquirePrefix} ${service.title}`)
-                }
+                onClick={() => onEnquireService?.(service.title)}
                 className="mt-7 inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-teal-primary transition-colors hover:text-teal-dark"
               >
                 <span>{t.services.enquireLabel}</span>

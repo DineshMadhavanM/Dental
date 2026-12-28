@@ -30,7 +30,7 @@ export default function App() {
   });
 
   const [whatsappOpen, setWhatsappOpen] = useState(false);
-  const [whatsappMessage, setWhatsappMessage] = useState('');
+  const [selectedService, setSelectedService] = useState('');
 
   // Silky-smooth inertial scroll synced with GSAP ScrollTrigger
   useEffect(() => {
@@ -95,12 +95,12 @@ export default function App() {
   const t = content[lang];
 
   const handleToggleWhatsApp = () => {
-    setWhatsappMessage('');
+    setSelectedService('');
     setWhatsappOpen((prev) => !prev);
   };
 
-  const handleEnquireService = (message) => {
-    setWhatsappMessage(message);
+  const handleEnquireService = (serviceTitle) => {
+    setSelectedService(serviceTitle);
     setWhatsappOpen(true);
   };
 
@@ -130,7 +130,7 @@ export default function App() {
         onToggle={handleToggleWhatsApp}
         onClose={() => setWhatsappOpen(false)}
         t={t}
-        presetMessage={whatsappMessage}
+        presetService={selectedService}
       />
     </div>
   );
