@@ -10,6 +10,7 @@ export default function Header({ lang, onToggleLang, t, onOpenWhatsApp }) {
     { href: '#about', label: t.menu.about },
     { href: '#services', label: t.menu.services },
     { href: '#why-us', label: t.menu.whyUs },
+    { href: '#reviews', label: t.menu.reviews },
     { href: '#contact', label: t.menu.contact },
   ];
 

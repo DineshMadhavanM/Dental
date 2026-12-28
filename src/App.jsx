@@ -9,6 +9,7 @@ import CareByAge from './components/CareByAge';
 import About from './components/About';
 import Services from './components/Services';
 import WhyChooseUs from './components/WhyChooseUs';
+import Reviews from './components/Reviews';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import WhatsAppWidget from './components/WhatsAppWidget';
@@ -118,6 +119,7 @@ export default function App() {
         <About lang={lang} t={t} />
         <Services lang={lang} t={t} onEnquireService={handleEnquireService} />
         <WhyChooseUs lang={lang} t={t} />
+        <Reviews lang={lang} t={t} />
         <Contact lang={lang} t={t} onOpenWhatsApp={handleToggleWhatsApp} />
       </main>
 

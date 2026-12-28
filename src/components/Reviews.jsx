@@ -1,0 +1,355 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Star, MessageSquareQuote, Send, CheckCircle2 } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const REVIEWS_STORAGE_KEY = 'hari_dental_reviews';
+
+export default function Reviews({ lang, t }) {
+  const sectionRef = useRef(null);
+  const contentRef = useRef(null);
+
+  const [reviews, setReviews] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem(REVIEWS_STORAGE_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [name, setName] = useState('');
+  const [treatment, setTreatment] = useState('');
+  const [rating, setRating] = useState(5);
+  const [hoverRating, setHoverRating] = useState(0);
+  const [comment, setComment] = useState('');
+  const [error, setError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviews));
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, [reviews]);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        contentRef.current,
+        { y: 26, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          force3D: true,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 80%',
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [lang]);
+
+  const averageRating = useMemo(() => {
+    if (reviews.length === 0) return null;
+    const sum = reviews.reduce((acc, item) => acc + Number(item.rating || 0), 0);
+    return (sum / reviews.length).toFixed(1);
+  }, [reviews]);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const trimmedName = name.trim();
+    const trimmedComment = comment.trim();
+
+    if (!trimmedName || !trimmedComment || rating < 1 || rating > 5) {
+      setError(t.reviews.validationError);
+      setSubmitted(false);
+      return;
+    }
+
+    const newReview = {
+      id: `${Date.now()}`,
+      name: trimmedName,
+      treatment: treatment.trim(),
+      rating,
+      comment: trimmedComment,
+      createdAt: new Date().toLocaleDateString(
+        lang === 'ta' ? 'ta-IN' : 'en-IN',
+        { year: 'numeric', month: 'short', day: 'numeric' }
+      ),
+    };
+
+    setReviews((prev) => [newReview, ...prev]);
+    setName('');
+    setTreatment('');
+    setRating(5);
+    setHoverRating(0);
+    setComment('');
+    setError('');
+    setSubmitted(true);
+  };
+
+  return (
+    <section
+      id="reviews"
+      ref={sectionRef}
+      className="bg-white py-16 sm:py-20 lg:py-24"
+      aria-labelledby="reviews-heading"
+    >
+      <div ref={contentRef} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 flex flex-col justify-between gap-6 lg:mb-12 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <span className="inline-block rounded-full bg-mint-light px-4 py-1.5 text-xs font-semibold tracking-wider text-teal-primary uppercase sm:text-sm">
+              {t.reviews.eyebrow}
+            </span>
+            <h2
+              id="reviews-heading"
+              className="font-heading mt-3 text-3xl font-bold text-teal-dark sm:text-4xl lg:text-5xl"
+            >
+              {t.reviews.title}
+            </h2>
+            <div className="mt-4 h-1 w-16 rounded-full bg-gold-accent" />
+            <p className="mt-4 text-base leading-relaxed text-ink/80 sm:text-lg">
+              {t.reviews.subtitle}
+            </p>
+          </div>
+
+          {/* Live Rating Summary Pill */}
+          <div className="inline-flex items-center gap-4 self-start rounded-3xl border border-teal-primary/15 bg-mint-light/70 px-6 py-4 shadow-xs">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-gold-accent shadow-xs">
+              <Star className="h-6 w-6 fill-gold-accent text-gold-accent" />
+            </div>
+            <div>
+              <p className="text-xs font-semibold tracking-wide text-teal-primary uppercase">
+                {t.reviews.summaryLabel}
+              </p>
+              <p className="font-heading text-2xl font-bold text-teal-dark">
+                {averageRating ? `${averageRating} / 5` : '—'}
+                <span className="ml-2 font-sans text-sm font-medium text-ink/70">
+                  ({reviews.length}{' '}
+                  {reviews.length === 1
+                    ? t.reviews.singleReviewLabel
+                    : t.reviews.reviewsCountLabel}
+                  )
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Post a Review Form */}
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-3xl border border-teal-primary/12 bg-mint-light/45 p-6 shadow-sm sm:p-8 lg:col-span-5"
+          >
+            <h3 className="font-heading text-2xl font-bold text-teal-dark">
+              {t.reviews.formTitle}
+            </h3>
+
+            {/* Star Rating Picker */}
+            <div className="mt-5">
+              <span className="block text-sm font-semibold text-teal-dark">
+                {t.reviews.ratingLabel}
+              </span>
+              <div
+                role="radiogroup"
+                aria-label={t.reviews.ratingLabel}
+                className="mt-2 inline-flex items-center gap-1.5 rounded-2xl bg-white px-3.5 py-2.5 shadow-xs"
+              >
+                {[1, 2, 3, 4, 5].map((starValue) => {
+                  const active = starValue <= (hoverRating || rating);
+                  return (
+                    <button
+                      key={starValue}
+                      type="button"
+                      onClick={() => setRating(starValue)}
+                      onMouseEnter={() => setHoverRating(starValue)}
+                      onMouseLeave={() => setHoverRating(0)}
+                      aria-label={`${starValue} / 5`}
+                      className="cursor-pointer p-1 transition-transform hover:scale-110 active:scale-95"
+                    >
+                      <Star
+                        className={`h-6 w-6 transition-colors ${
+                          active
+                            ? 'fill-gold-accent text-gold-accent'
+                            : 'text-ink/25'
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Name */}
+            <div className="mt-4">
+              <label
+                htmlFor="review-name"
+                className="block text-sm font-semibold text-teal-dark"
+              >
+                {t.reviews.nameLabel}
+              </label>
+              <input
+                id="review-name"
+                type="text"
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  setError('');
+                }}
+                placeholder={t.reviews.namePlaceholder}
+                className="mt-1.5 w-full rounded-2xl border border-teal-primary/20 bg-white px-4 py-3 text-base text-ink focus:border-teal-primary focus:outline-none"
+              />
+            </div>
+
+            {/* Treatment */}
+            <div className="mt-4">
+              <label
+                htmlFor="review-treatment"
+                className="block text-sm font-semibold text-teal-dark"
+              >
+                {t.reviews.treatmentLabel}
+              </label>
+              <select
+                id="review-treatment"
+                value={treatment}
+                onChange={(e) => setTreatment(e.target.value)}
+                className="mt-1.5 w-full rounded-2xl border border-teal-primary/20 bg-white px-4 py-3 text-base text-ink focus:border-teal-primary focus:outline-none"
+              >
+                <option value="">{t.reviews.treatmentPlaceholder}</option>
+                {t.services.items.map((service) => (
+                  <option key={service.id} value={service.title}>
+                    {service.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Comment */}
+            <div className="mt-4">
+              <label
+                htmlFor="review-comment"
+                className="block text-sm font-semibold text-teal-dark"
+              >
+                {t.reviews.commentLabel}
+              </label>
+              <textarea
+                id="review-comment"
+                rows={4}
+                value={comment}
+                onChange={(e) => {
+                  setComment(e.target.value);
+                  setError('');
+                }}
+                placeholder={t.reviews.commentPlaceholder}
+                className="mt-1.5 w-full rounded-2xl border border-teal-primary/20 bg-white px-4 py-3 text-base text-ink focus:border-teal-primary focus:outline-none"
+              />
+            </div>
+
+            {error && (
+              <p className="mt-3 rounded-xl bg-red-50 px-3.5 py-2 text-sm font-medium text-red-700">
+                {error}
+              </p>
+            )}
+
+            {submitted && !error && (
+              <p className="mt-3 flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-teal-primary shadow-xs">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                <span>{t.reviews.successMessage}</span>
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-teal-primary px-6 py-3.5 text-base font-semibold text-white shadow-sm transition-all hover:bg-teal-dark active:scale-95"
+            >
+              <Send className="h-4 w-4 text-gold-accent" />
+              <span>{t.reviews.submitButton}</span>
+            </button>
+          </form>
+
+          {/* Submitted Reviews List */}
+          <div className="lg:col-span-7">
+            {reviews.length === 0 ? (
+              <div className="flex min-h-72 flex-col items-center justify-center rounded-3xl border border-teal-primary/12 bg-mint-light/30 p-8 text-center">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-teal-primary shadow-xs">
+                  <MessageSquareQuote className="h-7 w-7" />
+                </span>
+                <h3 className="font-heading mt-5 text-2xl font-bold text-teal-dark">
+                  {t.reviews.noReviewsTitle}
+                </h3>
+                <p className="mt-2 max-w-md text-base text-ink/75">
+                  {t.reviews.noReviewsBody}
+                </p>
+              </div>
+            ) : (
+              <div className="grid gap-4 sm:grid-cols-2">
+                {reviews.map((item) => (
+                  <article
+                    key={item.id}
+                    className="flex flex-col justify-between rounded-3xl border border-teal-primary/12 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <div
+                          className="flex items-center gap-1"
+                          aria-label={`${item.rating} / 5`}
+                        >
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <Star
+                              key={star}
+                              className={`h-4 w-4 ${
+                                star <= item.rating
+                                  ? 'fill-gold-accent text-gold-accent'
+                                  : 'text-ink/20'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <span className="text-xs font-medium text-ink/55">
+                          {item.createdAt}
+                        </span>
+                      </div>
+
+                      <p className="mt-4 text-base leading-relaxed text-ink/85">
+                        &ldquo;{item.comment}&rdquo;
+                      </p>
+                    </div>
+
+                    <div className="mt-5 border-t border-teal-primary/10 pt-3.5">
+                      <p className="font-heading text-base font-bold text-teal-dark">
+                        {item.name}
+                      </p>
+                      {item.treatment && (
+                        <p className="mt-0.5 text-xs font-semibold text-teal-primary">
+                          {item.treatment}
+                        </p>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
