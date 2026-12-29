@@ -25,6 +25,7 @@ export const clinicConfig = {
     careImage: '/images/care-aesthetic.jpg',
     doctorImage: '/images/dr-saranya-hari.jpg',
     specialistImage: '/images/dr-raj-kumar.jpg',
+    nishanthinyImage: '/images/dr-nishanthiny.jpg',
     ageImages: {
       children: '/images/age-children.jpg',
       teens: '/images/age-teens.jpg',
