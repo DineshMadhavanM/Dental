@@ -241,7 +241,7 @@ export default function About({ lang, t }) {
               type="button"
               onClick={() => setIsSpecialistFlipped((prev) => !prev)}
               aria-pressed={isSpecialistFlipped}
-              className={`preserve-3d relative block h-[460px] w-full cursor-pointer text-left transition-transform duration-700 focus:outline-none sm:h-[490px] ${
+              className={`preserve-3d relative block h-115 w-full cursor-pointer text-left transition-transform duration-700 focus:outline-none sm:h-122.5 ${
                 isSpecialistFlipped ? 'rotate-y-180' : ''
               }`}
             >
