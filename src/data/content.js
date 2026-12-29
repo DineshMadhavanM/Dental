@@ -94,6 +94,19 @@ export const content = {
         { value: '8,000+', label: 'Patients Served' },
         { value: '3', label: 'Dental Chairs' },
       ],
+      specialistHeading: 'Visiting Specialist & Consultant',
+      specialist: {
+        name: 'Dr. Raj Kumar',
+        specialty: 'MDS (Oral and Maxillofacial Surgery)',
+        tapHintFront: 'Tap or click card for qualifications',
+        tapHintBack: 'Tap or click to flip back',
+        credentials: [
+          { label: 'BDS', value: 'Karpaga Vinayaga Institute of Dental Sciences' },
+          { label: 'MDS', value: 'Ragas Dental College' },
+          { label: 'Special Trainee', value: 'Stanley Medical College, Chennai' },
+          { label: 'Special Trainee', value: 'Adyar Cancer Institute' },
+        ],
+      },
     },
     services: {
       title: 'Our Dental Services',
@@ -367,6 +380,19 @@ export const content = {
         { value: '8,000+', label: 'பயனடைந்த நோயாளிகள்' },
         { value: '3', label: 'நவீன பல் சிகிச்சை இருக்கைகள்' },
       ],
+      specialistHeading: 'சிறப்பு ஆலோசகர் & அறுவை சிகிச்சை மருத்துவர்',
+      specialist: {
+        name: 'Dr. ராஜ் குமார்',
+        specialty: 'MDS (வாய் மற்றும் தாடை முக அறுவை சிகிச்சை)',
+        tapHintFront: 'தகுதிகளைப் பார்க்க அட்டையைத் தட்டவும்',
+        tapHintBack: 'திரும்பப் பார்க்க தட்டவும்',
+        credentials: [
+          { label: 'BDS', value: 'கற்பக விநாயகா பல் மருத்துவ அறிவியல் நிறுவனம்' },
+          { label: 'MDS', value: 'ராகாஸ் பல் மருத்துவக் கல்லூரி' },
+          { label: 'சிறப்புப் பயிற்சி', value: 'ஸ்டான்லி மருத்துவக் கல்லூரி, சென்னை' },
+          { label: 'சிறப்புப் பயிற்சி', value: 'அடையாறு புற்றுநோய் நிறுவனம்' },
+        ],
+      },
     },
     services: {
       title: 'எங்கள் பல் மருத்துவ சேவைகள்',

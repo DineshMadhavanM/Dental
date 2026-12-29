@@ -1,11 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { RotateCw } from 'lucide-react';
 import { clinicConfig } from '../config/clinic';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function About({ lang, t }) {
+  const [isSpecialistFlipped, setIsSpecialistFlipped] = useState(false);
   const sectionRef = useRef(null);
   const textRef = useRef(null);
   const imageWrapRef = useRef(null);
@@ -223,6 +225,85 @@ export default function About({ lang, t }) {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Visiting Specialist 3D Flip Card */}
+        <div className="mt-14 lg:mt-16">
+          <div className="mb-8 text-center">
+            <span className="inline-block rounded-full bg-white px-4 py-1.5 text-xs font-semibold tracking-wider text-teal-primary uppercase shadow-2xs sm:text-sm">
+              {t.about.specialistHeading}
+            </span>
+          </div>
+
+          <div className="perspective-1000 mx-auto max-w-md">
+            <button
+              type="button"
+              onClick={() => setIsSpecialistFlipped((prev) => !prev)}
+              aria-pressed={isSpecialistFlipped}
+              className={`preserve-3d relative block h-[460px] w-full cursor-pointer text-left transition-transform duration-700 focus:outline-none sm:h-[490px] ${
+                isSpecialistFlipped ? 'rotate-y-180' : ''
+              }`}
+            >
+              {/* Front Face: Photo, Name & Specialist */}
+              <div className="backface-hidden absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-teal-primary/15 bg-white shadow-xl shadow-teal-dark/10">
+                <div className="relative flex-1 overflow-hidden bg-mint-light/40">
+                  <img
+                    src={clinicConfig.media.specialistImage}
+                    alt={t.about.specialist.name}
+                    className="h-full w-full object-cover object-top"
+                    loading="lazy"
+                  />
+                  <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-teal-dark shadow-md backdrop-blur-xs">
+                    <RotateCw className="h-3.5 w-3.5 text-teal-primary" />
+                    <span>{t.about.specialist.tapHintFront}</span>
+                  </span>
+                </div>
+
+                <div className="p-6 text-center">
+                  <h4 className="font-heading text-2xl font-bold text-teal-dark">
+                    {t.about.specialist.name}
+                  </h4>
+                  <p className="mt-1.5 text-sm font-semibold text-teal-primary sm:text-base">
+                    {t.about.specialist.specialty}
+                  </p>
+                </div>
+              </div>
+
+              {/* Back Face: Qualifications & Training */}
+              <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-3xl border border-teal-dark bg-teal-dark p-7 text-white shadow-xl shadow-teal-dark/20 sm:p-8">
+                <div>
+                  <span className="inline-block rounded-full bg-gold-accent/20 px-3.5 py-1 text-xs font-semibold tracking-wider text-gold-accent uppercase">
+                    {t.about.specialist.specialty}
+                  </span>
+                  <h4 className="font-heading mt-3 text-2xl font-bold text-white sm:text-3xl">
+                    {t.about.specialist.name}
+                  </h4>
+                  <div className="mt-3 h-1 w-14 rounded-full bg-gold-accent" />
+
+                  <dl className="mt-6 space-y-3.5">
+                    {t.about.specialist.credentials.map((item) => (
+                      <div
+                        key={`${item.label}-${item.value}`}
+                        className="rounded-2xl border border-white/12 bg-white/6 px-4 py-3"
+                      >
+                        <dt className="text-[11px] font-bold tracking-wider text-gold-accent uppercase">
+                          {item.label}
+                        </dt>
+                        <dd className="mt-0.5 text-sm font-medium text-white/95 sm:text-base">
+                          {item.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+
+                <div className="mt-4 flex items-center justify-center gap-1.5 text-xs font-semibold text-mint-light/80">
+                  <RotateCw className="h-3.5 w-3.5 text-gold-accent" />
+                  <span>{t.about.specialist.tapHintBack}</span>
+                </div>
+              </div>
+            </button>
           </div>
         </div>
       </div>
