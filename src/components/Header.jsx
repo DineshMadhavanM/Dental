@@ -44,8 +44,13 @@ export default function Header({ lang, onToggleLang, t, onOpenWhatsApp }) {
                 <circle cx="20.5" cy="11.5" r="1.5" fill="#c9a45c" />
               </svg>
             </span>
-            <span className="font-heading truncate text-base font-bold tracking-tight sm:text-xl lg:text-2xl">
-              {clinicConfig.clinicName[lang]}
+            <span className="font-heading truncate text-sm font-bold tracking-tight sm:text-xl lg:text-2xl">
+              <span className="sm:hidden">
+                {lang === 'ta' ? 'ஹரி டென்டல்' : 'Hari Dental'}
+              </span>
+              <span className="hidden sm:inline">
+                {clinicConfig.clinicName[lang]}
+              </span>
             </span>
           </a>
 

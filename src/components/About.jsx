@@ -241,7 +241,7 @@ export default function About({ lang, t }) {
               type="button"
               onClick={() => setIsSpecialistFlipped((prev) => !prev)}
               aria-pressed={isSpecialistFlipped}
-              className={`preserve-3d relative block h-115 w-full cursor-pointer text-left transition-transform duration-700 focus:outline-none sm:h-122.5 ${
+              className={`preserve-3d relative block h-140 w-full cursor-pointer text-left transition-transform duration-700 focus:outline-none sm:h-136 ${
                 isSpecialistFlipped ? 'rotate-y-180' : ''
               }`}
             >
@@ -271,26 +271,26 @@ export default function About({ lang, t }) {
               </div>
 
               {/* Back Face: Qualifications & Training */}
-              <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-3xl border border-teal-dark bg-teal-dark p-7 text-white shadow-xl shadow-teal-dark/20 sm:p-8">
+              <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between overflow-y-auto rounded-3xl border border-teal-dark bg-teal-dark p-5 text-white shadow-xl shadow-teal-dark/20 sm:p-7">
                 <div>
-                  <span className="inline-block rounded-full bg-gold-accent/20 px-3.5 py-1 text-xs font-semibold tracking-wider text-gold-accent uppercase">
+                  <span className="inline-block rounded-full bg-gold-accent/20 px-3 py-1 text-[11px] font-semibold tracking-wider text-gold-accent uppercase">
                     {t.about.specialist.specialty}
                   </span>
-                  <h4 className="font-heading mt-3 text-2xl font-bold text-white sm:text-3xl">
+                  <h4 className="font-heading mt-2.5 text-2xl font-bold text-white sm:text-3xl">
                     {t.about.specialist.name}
                   </h4>
-                  <div className="mt-3 h-1 w-14 rounded-full bg-gold-accent" />
+                  <div className="mt-2.5 h-1 w-12 rounded-full bg-gold-accent" />
 
-                  <dl className="mt-6 space-y-3.5">
+                  <dl className="mt-4 space-y-2.5">
                     {t.about.specialist.credentials.map((item) => (
                       <div
                         key={`${item.label}-${item.value}`}
-                        className="rounded-2xl border border-white/12 bg-white/6 px-4 py-3"
+                        className="rounded-2xl border border-white/12 bg-white/6 px-3.5 py-2.5"
                       >
                         <dt className="text-[11px] font-bold tracking-wider text-gold-accent uppercase">
                           {item.label}
                         </dt>
-                        <dd className="mt-0.5 text-sm font-medium text-white/95 sm:text-base">
+                        <dd className="mt-0.5 text-xs font-medium leading-snug text-white/95 sm:text-sm">
                           {item.value}
                         </dd>
                       </div>
@@ -298,7 +298,7 @@ export default function About({ lang, t }) {
                   </dl>
                 </div>
 
-                <div className="mt-4 flex items-center justify-center gap-1.5 text-xs font-semibold text-mint-light/80">
+                <div className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-mint-light/80">
                   <RotateCw className="h-3.5 w-3.5 text-gold-accent" />
                   <span>{t.about.specialist.tapHintBack}</span>
                 </div>
