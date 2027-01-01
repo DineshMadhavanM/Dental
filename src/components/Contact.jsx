@@ -6,6 +6,7 @@ import {
   UserRound,
   MessageCircle,
   CalendarCheck,
+  ExternalLink,
 } from 'lucide-react';
 import { clinicConfig, getPhoneHref } from '../config/clinic';
 
@@ -140,6 +141,19 @@ export default function Contact({ lang, t, onOpenWhatsApp }) {
                   <span>{t.contact.actions.call}</span>
                 </button>
               )}
+
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                  `${clinicConfig.clinicName.en}, ${clinicConfig.address}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-teal-primary/25 bg-mint-light/60 px-6 py-3.5 text-sm font-semibold text-teal-primary transition-all hover:bg-mint-light active:scale-95"
+              >
+                <MapPin className="h-4 w-4" />
+                <span>{t.contact.actions.directions}</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
         </div>

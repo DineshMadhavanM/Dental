@@ -10,6 +10,7 @@ import Services from './components/Services';
 import MeetDoctors from './components/MeetDoctors';
 import WhyChooseUs from './components/WhyChooseUs';
 import Reviews from './components/Reviews';
+import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import WhatsAppWidget from './components/WhatsAppWidget';
@@ -122,6 +123,7 @@ export default function App() {
         <MeetDoctors lang={lang} t={t} />
         <WhyChooseUs lang={lang} t={t} />
         <Reviews lang={lang} t={t} />
+        <FAQ t={t} />
         <Contact lang={lang} t={t} onOpenWhatsApp={handleToggleWhatsApp} />
       </main>
 

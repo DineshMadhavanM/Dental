@@ -293,7 +293,40 @@ export const content = {
         whatsapp: 'WhatsApp',
         call: 'Call Clinic',
         book: 'Book an Appointment',
+        directions: 'View on Google Maps',
       },
+    },
+    faq: {
+      eyebrow: 'Common Questions',
+      title: 'Frequently Asked Dental Questions',
+      subtitle:
+        'Clear, medically accurate answers to help you plan your dental visit in Periyakulam.',
+      items: [
+        {
+          q: 'Is Root Canal Treatment (RCT) painful?',
+          a: 'With modern local anesthesia and rotary endodontic instruments, Root Canal Treatment is comfortable and designed to relieve toothache rather than cause pain.',
+        },
+        {
+          q: 'How long do Dental Implants last?',
+          a: 'With proper oral hygiene, regular dental check-ups, and healthy gums, titanium dental implants are designed to be a long-lasting replacement for missing teeth.',
+        },
+        {
+          q: 'What is the right age for Braces or Clear Aligners?',
+          a: 'An orthodontic evaluation is helpful around age 7–12, though teens and adults of any age can straighten their teeth with braces or clear aligners.',
+        },
+        {
+          q: 'How often should I get Dental Check-up & Cleaning?',
+          a: 'A routine dental exam and ultrasonic scaling every 6 months helps prevent cavities, tartar buildup, and gum disease early.',
+        },
+        {
+          q: 'Do you treat children and senior citizens?',
+          a: 'Yes. We provide complete family dental care for children, teens, adults, and senior citizens—including pediatric dentistry, crowns, bridges, dentures, and oral surgery.',
+        },
+        {
+          q: 'How can I book an appointment at Hari Multi Specialty Dental Clinic?',
+          a: 'Click any Book an Appointment button on this website to send your Name, Age, Service, and Phone Number via WhatsApp, or call +91 97917 07173 during clinic hours (Mon–Sat: 10:00 AM–1:30 PM & 5:00 PM–9:00 PM).',
+        },
+      ],
     },
     whatsappDrawer: {
       title: 'Book an Appointment',
@@ -619,7 +652,40 @@ export const content = {
         whatsapp: 'வாட்ஸ்அப்',
         call: 'அழைக்க',
         book: 'முன்பதிவு செய்யவும்',
+        directions: 'கூகுள் மேப்பில் பார்க்க',
       },
+    },
+    faq: {
+      eyebrow: 'பொதுவான கேள்விகள்',
+      title: 'அடிக்கடி கேட்கப்படும் பல் மருத்துவ கேள்விகள்',
+      subtitle:
+        'உங்கள் பல் மருத்துவ சிகிச்சைக்கு முன் தெளிவான தகவல்களை அறிந்து கொள்ளுங்கள்.',
+      items: [
+        {
+          q: 'வேர் சிகிச்சை (Root Canal) வலி ஏற்படுத்துமா?',
+          a: 'நவீன மயக்க மருந்து மற்றும் ரோட்டரி கருவிகள் மூலம் செய்யப்படும் வேர் சிகிச்சை வலியின்றி, உங்கள் பல் வலியைக் குறைத்து இயற்கை பல்லைப் பாதுகாக்கிறது.',
+        },
+        {
+          q: 'பல் இம்ப்ளாண்ட் (Dental Implants) எவ்வளவு காலம் நீடிக்கும்?',
+          a: 'சரியான பல் சுத்தம் மற்றும் வழக்கமான பரிசோதனைகளுடன், டைட்டானியம் பல் இம்ப்ளாண்ட் நீண்ட காலத்திற்கு வலுவான இயற்கை பல் போல் செயல்படும்.',
+        },
+        {
+          q: 'பல் சீரமைப்பு (Braces / Aligners) எந்த வயதில் செய்யலாம்?',
+          a: 'குழந்தைகள் முதல் பெரியவர்கள் வரை எந்த வயதினரும் பிரேசஸ் அல்லது கிளியர் அலைனர்கள் மூலம் பற்களை நேராக்கலாம்.',
+        },
+        {
+          q: 'எத்தனை மாதங்களுக்கு ஒருமுறை பல் பரிசோதனை செய்ய வேண்டும்?',
+          a: '6 மாதங்களுக்கு ஒருமுறை பல் பரிசோதனை மற்றும் அல்ட்ராசோனிக் ஸ்கேலிங் செய்வது சொத்தைப் பல் மற்றும் ஈறு பிரச்சனைகளைத் தடுக்கும்.',
+        },
+        {
+          q: 'குழந்தைகள் மற்றும் முதியவர்களுக்கு சிறப்பு சிகிச்சைகள் உள்ளதா?',
+          a: 'ஆம். குழந்தைகள், இளையோர், பெரியவர்கள் மற்றும் முதியவர்கள் அனைவருக்கும் ஒரே இடத்தில் அனைத்து பல் சிகிச்சைகளும் வழங்கப்படுகின்றன.',
+        },
+        {
+          q: 'எப்படி முன்பதிவு செய்வது?',
+          a: 'இணையதளத்தில் உள்ள "முன்பதிவு செய்ய" பொத்தானை அழுத்தி வாட்ஸ்அப் மூலம் விவரங்களை அனுப்பலாம் அல்லது +91 97917 07173 எண்ணில் அழைக்கலாம் (திங்கள்–சனி: 10:00 AM–1:30 PM & 5:00 PM–9:00 PM).',
+        },
+      ],
     },
     whatsappDrawer: {
       title: 'முன்பதிவு செய்ய',
