@@ -229,7 +229,7 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
 
             <div
               ref={centerPhotoRef}
-              className="mx-auto mt-6 max-w-3xl overflow-hidden rounded-[2rem] shadow-2xl shadow-teal-dark/15 ring-1 ring-white/80"
+              className="mx-auto mt-6 max-w-3xl overflow-hidden rounded-4xl shadow-2xl shadow-teal-dark/15 ring-1 ring-white/80"
             >
               <img
                 src={activeImage}
