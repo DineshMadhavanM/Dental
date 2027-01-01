@@ -94,16 +94,16 @@ export default function Services({ lang, t, onEnquireService }) {
     <section
       id="services"
       ref={sectionRef}
-      className="overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+      className="overflow-hidden bg-white py-14 sm:py-16 lg:py-10"
     >
       <div ref={pinWrapperRef}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 max-w-3xl lg:mb-12">
-            <h2 className="font-heading text-3xl font-bold text-teal-dark sm:text-4xl lg:text-5xl">
+          <div className="mb-7 max-w-3xl lg:mb-8">
+            <h2 className="font-heading text-3xl font-bold text-teal-dark sm:text-4xl">
               {t.services.title}
             </h2>
-            <div className="mt-4 h-1 w-16 rounded-full bg-gold-accent" />
-            <p className="mt-4 text-base leading-relaxed text-ink/80 sm:text-lg">
+            <div className="mt-3 h-1 w-16 rounded-full bg-gold-accent" />
+            <p className="mt-3 text-sm leading-relaxed text-ink/80 sm:text-base">
               {t.services.subtitle}
             </p>
           </div>
@@ -121,7 +121,7 @@ export default function Services({ lang, t, onEnquireService }) {
             return (
               <article
                 key={service.id}
-                className="group flex w-[84vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border border-teal-primary/12 bg-white shadow-lg shadow-teal-dark/6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-[0.985] sm:w-96 lg:w-104 lg:active:scale-100"
+                className="group flex w-[84vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border border-teal-primary/12 bg-white shadow-lg shadow-teal-dark/6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-[0.985] sm:w-88 lg:w-92 lg:active:scale-100"
               >
                 <div>
                   {/* Treatment Photo */}
@@ -129,32 +129,32 @@ export default function Services({ lang, t, onEnquireService }) {
                     <img
                       src={imgSrc}
                       alt={service.title}
-                      className="aspect-4/3 w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-48 w-full object-cover object-center transition-transform duration-700 group-hover:scale-105 sm:h-52"
                       loading="lazy"
                     />
-                    <span className="absolute top-4 left-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-white/95 text-teal-primary shadow-md backdrop-blur-xs">
+                    <span className="absolute top-3.5 left-3.5 flex h-10 w-10 items-center justify-center rounded-2xl bg-white/95 text-teal-primary shadow-md backdrop-blur-xs">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <span className="absolute top-4 right-4 rounded-full bg-teal-dark/85 px-3 py-1 text-xs font-bold tracking-wider text-white backdrop-blur-xs">
+                    <span className="absolute top-3.5 right-3.5 rounded-full bg-teal-dark/85 px-3 py-1 text-xs font-bold tracking-wider text-white backdrop-blur-xs">
                       0{index + 1}
                     </span>
                   </div>
 
                   {/* Card Body */}
-                  <div className="p-6 sm:p-7">
-                    <h3 className="font-heading text-xl font-bold text-teal-dark sm:text-2xl">
+                  <div className="p-5 sm:p-6">
+                    <h3 className="font-heading text-lg font-bold text-teal-dark sm:text-xl">
                       {service.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink/80 sm:text-base">
+                    <p className="mt-2 text-sm leading-relaxed text-ink/80">
                       {service.description}
                     </p>
 
                     {service.keywords && (
-                      <div className="mt-4 flex flex-wrap gap-1.5">
+                      <div className="mt-3.5 flex flex-wrap gap-1.5">
                         {service.keywords.map((kw) => (
                           <span
                             key={kw}
-                            className="rounded-full bg-mint-light px-3 py-1 text-xs font-medium text-teal-primary"
+                            className="rounded-full bg-mint-light px-2.5 py-1 text-[11px] font-medium text-teal-primary"
                           >
                             {kw}
                           </span>
@@ -164,7 +164,7 @@ export default function Services({ lang, t, onEnquireService }) {
                   </div>
                 </div>
 
-                <div className="border-t border-teal-primary/10 px-6 py-4 sm:px-7">
+                <div className="border-t border-teal-primary/10 px-5 py-3.5 sm:px-6">
                   <button
                     type="button"
                     onClick={() => onEnquireService?.(service.title)}
