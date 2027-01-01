@@ -64,13 +64,13 @@ export default function MeetDoctors({ lang, t }) {
               <img
                 src={clinicConfig.media.doctorImage}
                 alt={t.about.doctorName}
-                className="aspect-4/5 h-full w-full object-cover object-top sm:aspect-4/3 lg:aspect-4/5"
+                className="aspect-square h-full w-full object-cover object-top sm:aspect-4/3 lg:aspect-4/5"
                 loading="lazy"
               />
             </div>
 
             {/* Doctor Details & Stats */}
-            <div className="p-7 sm:p-10 lg:col-span-7 lg:p-12">
+            <div className="p-5 sm:p-10 lg:col-span-7 lg:p-12">
               <span className="inline-block rounded-full bg-mint-light px-4 py-1.5 text-xs font-semibold tracking-wider text-teal-primary uppercase sm:text-sm">
                 {t.about.doctorEyebrow}
               </span>

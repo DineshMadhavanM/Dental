@@ -167,7 +167,7 @@ export default function Reviews({ lang, t }) {
           </div>
 
           {/* Live Rating Summary Pill */}
-          <div className="inline-flex items-center gap-4 self-start rounded-3xl border border-teal-primary/15 bg-mint-light/70 px-6 py-4 shadow-xs">
+          <div className="inline-flex w-full items-center gap-4 self-start rounded-3xl border border-teal-primary/15 bg-mint-light/70 px-5 py-4 shadow-xs sm:w-auto sm:px-6">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-gold-accent shadow-xs">
               <Star className="h-6 w-6 fill-gold-accent text-gold-accent" />
             </div>
@@ -193,7 +193,7 @@ export default function Reviews({ lang, t }) {
           {/* Post a Review Form */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-3xl border border-teal-primary/12 bg-mint-light/45 p-6 shadow-sm sm:p-8 lg:col-span-5"
+            className="rounded-3xl border border-teal-primary/12 bg-mint-light/45 p-5 shadow-sm sm:p-8 lg:col-span-5"
           >
             <h3 className="font-heading text-2xl font-bold text-teal-dark">
               {t.reviews.formTitle}

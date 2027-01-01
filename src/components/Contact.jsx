@@ -57,7 +57,7 @@ export default function Contact({ lang, t, onOpenWhatsApp }) {
           </p>
         </div>
 
-        <div className="grid gap-8 rounded-3xl border border-teal-primary/12 bg-white p-6 shadow-lg shadow-teal-primary/5 sm:p-10 lg:grid-cols-12 lg:items-center">
+        <div className="grid gap-6 rounded-3xl border border-teal-primary/12 bg-white p-5 shadow-lg shadow-teal-primary/5 sm:gap-8 sm:p-10 lg:grid-cols-12 lg:items-center">
           {/* Doctor Portrait Card */}
           <div className="lg:col-span-4">
             <div className="mx-auto flex max-w-75 flex-col items-center rounded-3xl border border-teal-primary/15 bg-linear-to-b from-mint-light to-white p-6 text-center shadow-inner">

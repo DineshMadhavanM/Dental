@@ -39,7 +39,7 @@ export default function FAQ({ t }) {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left"
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-4 text-left sm:gap-4 sm:px-6 sm:py-5"
                 >
                   <span className="font-heading text-base font-bold text-teal-dark sm:text-lg">
                     {item.q}
@@ -52,7 +52,7 @@ export default function FAQ({ t }) {
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-teal-primary/8 px-6 pt-3 pb-5 text-sm leading-relaxed text-ink/80 sm:text-base">
+                  <div className="border-t border-teal-primary/8 px-5 pt-3 pb-4 text-sm leading-relaxed text-ink/80 sm:px-6 sm:pb-5 sm:text-base">
                     {item.a}
                   </div>
                 )}

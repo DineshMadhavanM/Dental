@@ -193,7 +193,7 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
     >
       <div
         ref={pinWrapperRef}
-        className="relative pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-8 lg:pb-10"
+        className="relative pt-5 pb-10 sm:pt-10 sm:pb-12 lg:pt-8 lg:pb-10"
       >
         {/* Subtle decorative radial glows */}
         <div
@@ -363,8 +363,8 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
         )}
 
         {/* Bottom Floating Age Selector Pill Bar */}
-        <div className="mx-auto mt-7 max-w-4xl lg:mt-8">
-          <div className="flex flex-wrap items-center justify-center gap-2 rounded-3xl border border-white/90 bg-white/90 p-2 shadow-xl shadow-teal-dark/10 backdrop-blur-md sm:flex-nowrap sm:justify-between sm:rounded-full sm:px-3 sm:py-2.5">
+        <div className="mx-auto mt-6 max-w-4xl lg:mt-8">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/90 bg-white/90 p-1.5 shadow-xl shadow-teal-dark/10 backdrop-blur-md sm:flex-nowrap sm:justify-between sm:gap-2 sm:rounded-full sm:px-3 sm:py-2.5">
             {cards.map((card, index) => {
               const AgeIcon = ageIcons[card.id] || Smile;
               const isActive = index === activeIndex;
@@ -373,7 +373,7 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
                   key={card.id}
                   type="button"
                   onClick={() => handleSelectAge(index)}
-                  className={`flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold transition-all active:scale-95 sm:flex-1 sm:justify-center sm:px-5 sm:py-3 sm:text-sm lg:text-base ${
+                  className={`flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-all active:scale-95 sm:flex-1 sm:justify-center sm:gap-2 sm:px-5 sm:py-3 sm:text-sm lg:text-base ${
                     isActive
                       ? 'bg-teal-primary text-white shadow-md shadow-teal-primary/25'
                       : 'text-teal-dark/80 hover:bg-mint-light hover:text-teal-primary'
