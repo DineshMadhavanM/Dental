@@ -43,7 +43,15 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
   const [isPaused, setIsPaused] = useState(false);
 
   const activeCard = cards[activeIndex] || cards[0];
-  const activeImage = clinicConfig.media.ageImages[activeCard.id];
+
+  // Preload all age-group images immediately so switching is instant (0ms) on live hosting
+  useEffect(() => {
+    Object.values(clinicConfig.media.ageImages).forEach((src) => {
+      if (!src) return;
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
 
   // Auto-cycle on mobile/tablet (< 1024px) unless user interacted or reduced motion is preferred
   useEffect(() => {
@@ -229,13 +237,22 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
 
             <div
               ref={centerPhotoRef}
-              className="mx-auto mt-6 max-w-2xl overflow-hidden rounded-4xl shadow-2xl shadow-teal-dark/15 ring-1 ring-white/80"
+              className="relative mx-auto mt-6 aspect-video max-w-2xl overflow-hidden rounded-4xl shadow-2xl shadow-teal-dark/15 ring-1 ring-white/80"
             >
-              <img
-                src={activeImage}
-                alt={activeCard.age}
-                className="aspect-video w-full object-cover object-center"
-              />
+              {cards.map((card, index) => (
+                <img
+                  key={card.id}
+                  src={clinicConfig.media.ageImages[card.id]}
+                  alt={card.age}
+                  loading="eager"
+                  decoding="async"
+                  className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${
+                    index === activeIndex
+                      ? 'opacity-100'
+                      : 'pointer-events-none opacity-0'
+                  }`}
+                />
+              ))}
             </div>
           </div>
         ) : (
@@ -314,13 +331,22 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
             <div className="lg:col-span-5">
               <div
                 ref={centerPhotoRef}
-                className="relative mx-auto max-w-md overflow-hidden rounded-[2.25rem] shadow-2xl shadow-teal-dark/15 ring-1 ring-white/80 lg:max-w-lg"
+                className="relative mx-auto aspect-4/3 max-w-md overflow-hidden rounded-[2.25rem] shadow-2xl shadow-teal-dark/15 ring-1 ring-white/80 lg:max-w-lg"
               >
-                <img
-                  src={activeImage}
-                  alt={activeCard.age}
-                  className="aspect-4/3 w-full object-cover object-top"
-                />
+                {cards.map((card, index) => (
+                  <img
+                    key={card.id}
+                    src={clinicConfig.media.ageImages[card.id]}
+                    alt={card.age}
+                    loading="eager"
+                    decoding="async"
+                    className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${
+                      index === activeIndex
+                        ? 'opacity-100'
+                        : 'pointer-events-none opacity-0'
+                    }`}
+                  />
+                ))}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-teal-dark/25 to-transparent" />
                 <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-white/95 px-3.5 py-1 text-xs font-semibold text-teal-dark shadow-sm backdrop-blur-xs">
                   {clinicConfig.locationShort[lang]}
