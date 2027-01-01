@@ -94,9 +94,12 @@ export default function Services({ lang, t, onEnquireService }) {
     <section
       id="services"
       ref={sectionRef}
-      className="overflow-hidden bg-white py-14 sm:py-16 lg:py-10"
+      className="relative overflow-hidden bg-white"
     >
-      <div ref={pinWrapperRef}>
+      <div
+        ref={pinWrapperRef}
+        className="bg-white py-14 sm:py-16 lg:py-8"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-7 max-w-3xl lg:mb-8">
             <h2 className="font-heading text-3xl font-bold text-teal-dark sm:text-4xl">
@@ -129,7 +132,7 @@ export default function Services({ lang, t, onEnquireService }) {
                     <img
                       src={imgSrc}
                       alt={service.title}
-                      className="h-48 w-full object-cover object-center transition-transform duration-700 group-hover:scale-105 sm:h-52"
+                      className="h-44 w-full object-cover object-center transition-transform duration-700 group-hover:scale-105 sm:h-48"
                       loading="lazy"
                     />
                     <span className="absolute top-3.5 left-3.5 flex h-10 w-10 items-center justify-center rounded-2xl bg-white/95 text-teal-primary shadow-md backdrop-blur-xs">

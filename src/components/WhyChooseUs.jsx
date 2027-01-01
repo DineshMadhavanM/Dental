@@ -63,7 +63,7 @@ export default function WhyChooseUs({ lang, t }) {
     <section
       id="why-us"
       ref={sectionRef}
-      className="bg-teal-dark py-16 text-white sm:py-20 lg:py-24"
+      className="relative z-10 bg-teal-dark py-16 text-white sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 max-w-3xl lg:mb-12">
