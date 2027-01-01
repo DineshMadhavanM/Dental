@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { RotateCw } from 'lucide-react';
+import { RotateCw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { clinicConfig } from '../config/clinic';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -10,6 +10,15 @@ export default function MeetDoctors({ lang, t }) {
   const [flippedCards, setFlippedCards] = useState({});
   const sectionRef = useRef(null);
   const doctorCardRef = useRef(null);
+  const specialistsTrackRef = useRef(null);
+
+  const scrollSpecialists = (direction) => {
+    if (!specialistsTrackRef.current) return;
+    specialistsTrackRef.current.scrollBy({
+      left: direction * Math.round(window.innerWidth * 0.8),
+      behavior: 'smooth',
+    });
+  };
 
   const toggleCard = (id) => {
     setFlippedCards((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -120,13 +129,35 @@ export default function MeetDoctors({ lang, t }) {
 
         {/* Visiting Specialists & Team 3D Flip Cards */}
         <div className="mt-14 lg:mt-16">
-          <div className="mb-8 text-center">
+          <div className="mb-6 flex items-center justify-between gap-3 md:mb-8 md:justify-center">
             <span className="inline-block rounded-full bg-white px-4 py-1.5 text-xs font-semibold tracking-wider text-teal-primary uppercase shadow-2xs sm:text-sm">
               {t.about.specialistHeading}
             </span>
+
+            <div className="flex shrink-0 items-center gap-2 md:hidden">
+              <button
+                type="button"
+                onClick={() => scrollSpecialists(-1)}
+                aria-label="Previous specialist"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-teal-primary/20 bg-white text-teal-primary shadow-xs active:scale-95"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollSpecialists(1)}
+                aria-label="Next specialist"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-teal-primary text-white shadow-xs active:scale-95"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
-          <div className="no-scrollbar mx-auto flex max-w-4xl snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:pb-0">
+          <div
+            ref={specialistsTrackRef}
+            className="no-scrollbar touch-scroll-x mx-auto flex max-w-4xl snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:pb-0"
+          >
             {t.about.specialists.map((doc) => {
               const isFlipped = Boolean(flippedCards[doc.id]);
               return (

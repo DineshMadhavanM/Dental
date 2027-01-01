@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Star, MessageSquareQuote, Send, CheckCircle2 } from 'lucide-react';
+import {
+  Star,
+  MessageSquareQuote,
+  Send,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -34,6 +41,15 @@ const INITIAL_GOOGLE_REVIEWS = [
 export default function Reviews({ lang, t }) {
   const sectionRef = useRef(null);
   const contentRef = useRef(null);
+  const reviewsTrackRef = useRef(null);
+
+  const scrollReviews = (direction) => {
+    if (!reviewsTrackRef.current) return;
+    reviewsTrackRef.current.scrollBy({
+      left: direction * Math.round(window.innerWidth * 0.8),
+      behavior: 'smooth',
+    });
+  };
 
   const [reviews, setReviews] = useState(() => {
     try {
@@ -336,7 +352,30 @@ export default function Reviews({ lang, t }) {
                 </p>
               </div>
             ) : (
-              <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0">
+              <div>
+                <div className="mb-3 flex items-center justify-end gap-2 sm:hidden">
+                  <button
+                    type="button"
+                    onClick={() => scrollReviews(-1)}
+                    aria-label="Previous review"
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-teal-primary/20 bg-mint-light text-teal-primary shadow-xs active:scale-95"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollReviews(1)}
+                    aria-label="Next review"
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-teal-primary text-white shadow-xs active:scale-95"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <div
+                  ref={reviewsTrackRef}
+                  className="no-scrollbar touch-scroll-x flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0"
+                >
                 {[...reviews].reverse().map((item) => (
                   <article
                     key={item.id}
@@ -381,6 +420,7 @@ export default function Reviews({ lang, t }) {
                     </div>
                   </article>
                 ))}
+                </div>
               </div>
             )}
           </div>

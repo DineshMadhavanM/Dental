@@ -9,6 +9,8 @@ import {
   Sparkles,
   Baby,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { clinicConfig } from '../config/clinic';
 
@@ -90,6 +92,15 @@ export default function Services({ lang, t, onEnquireService }) {
     return () => mm.revert();
   }, [lang]);
 
+  const scrollByCard = (direction) => {
+    if (!trackRef.current) return;
+    const step = Math.round(window.innerWidth * 0.8);
+    trackRef.current.scrollBy({
+      left: direction * step,
+      behavior: 'smooth',
+    });
+  };
+
   return (
     <section
       id="services"
@@ -101,14 +112,36 @@ export default function Services({ lang, t, onEnquireService }) {
         className="bg-white py-14 sm:py-16 lg:py-8"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-7 max-w-3xl lg:mb-8">
-            <h2 className="font-heading text-3xl font-bold text-teal-dark sm:text-4xl">
-              {t.services.title}
-            </h2>
-            <div className="mt-3 h-1 w-16 rounded-full bg-gold-accent" />
-            <p className="mt-3 text-sm leading-relaxed text-ink/80 sm:text-base">
-              {t.services.subtitle}
-            </p>
+          <div className="mb-7 flex items-end justify-between gap-4 lg:mb-8">
+            <div className="max-w-3xl">
+              <h2 className="font-heading text-3xl font-bold text-teal-dark sm:text-4xl">
+                {t.services.title}
+              </h2>
+              <div className="mt-3 h-1 w-16 rounded-full bg-gold-accent" />
+              <p className="mt-3 text-sm leading-relaxed text-ink/80 sm:text-base">
+                {t.services.subtitle}
+              </p>
+            </div>
+
+            {/* Mobile Left/Right Scroll Controls */}
+            <div className="flex shrink-0 items-center gap-2 lg:hidden">
+              <button
+                type="button"
+                onClick={() => scrollByCard(-1)}
+                aria-label="Previous service"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-teal-primary/20 bg-mint-light text-teal-primary shadow-xs active:scale-95"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollByCard(1)}
+                aria-label="Next service"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-teal-primary/20 bg-teal-primary text-white shadow-xs active:scale-95"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -116,7 +149,7 @@ export default function Services({ lang, t, onEnquireService }) {
             Desktop: horizontal track driven by vertical scroll. */}
         <div
           ref={trackRef}
-          className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-4 pb-6 sm:gap-6 sm:px-6 lg:w-max lg:overflow-visible lg:px-8 lg:pb-4"
+          className="no-scrollbar touch-scroll-x flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-4 pb-6 sm:gap-6 sm:px-6 lg:w-max lg:overflow-visible lg:px-8 lg:pb-4"
         >
           {t.services.items.map((service, index) => {
             const Icon = serviceIcons[index % serviceIcons.length];
