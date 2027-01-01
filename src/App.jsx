@@ -40,13 +40,14 @@ export default function App() {
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.25,
+      duration: 1.35,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.85,
+      touchMultiplier: 1.4,
     });
 
+    window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
 
     const tick = (time) => {
@@ -65,7 +66,7 @@ export default function App() {
       const targetEl = document.querySelector(targetId);
       if (!targetEl) return;
       event.preventDefault();
-      lenis.scrollTo(targetEl, { offset: -72, duration: 1.2 });
+      lenis.scrollTo(targetEl, { offset: -72, duration: 1.3 });
     };
 
     document.addEventListener('click', handleAnchorClick);
@@ -73,6 +74,7 @@ export default function App() {
     return () => {
       document.removeEventListener('click', handleAnchorClick);
       gsap.ticker.remove(tick);
+      delete window.__lenis;
       lenis.destroy();
     };
   }, []);

@@ -57,7 +57,7 @@ export default function Services({ lang, t, onEnquireService }) {
           start: 'top 80px',
           end: () => `+=${getScrollAmount()}`,
           pin: true,
-          scrub: 1.2,
+          scrub: 1.5,
           invalidateOnRefresh: true,
           anticipatePin: 1,
         },

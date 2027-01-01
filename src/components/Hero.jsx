@@ -124,7 +124,7 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
       scrollTriggerRef.current = ScrollTrigger.create({
         trigger: pinWrapperRef.current,
         start: 'top 84px',
-        end: `+=${(cards.length - 1) * 420}`,
+        end: `+=${(cards.length - 1) * 520}`,
         pin: true,
         anticipatePin: 1,
         onUpdate: (self) => {
@@ -177,7 +177,11 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
     if (st && window.innerWidth >= 1024) {
       const targetScroll =
         st.start + (index / (cards.length - 1)) * (st.end - st.start);
-      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+      if (window.__lenis) {
+        window.__lenis.scrollTo(targetScroll, { duration: 1.1 });
+      } else {
+        window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+      }
     }
   };
 
