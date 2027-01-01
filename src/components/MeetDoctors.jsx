@@ -98,17 +98,17 @@ export default function MeetDoctors({ lang, t }) {
                 </div>
               )}
 
-              {/* Stats Grid */}
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {/* Stats Grid (3 side-by-side on mobile & desktop) */}
+              <div className="mt-6 grid grid-cols-3 gap-2.5 sm:mt-8 sm:gap-4">
                 {t.about.stats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-2xl border border-teal-primary/12 bg-mint-light/65 p-5 text-center sm:text-left"
+                    className="rounded-2xl border border-teal-primary/12 bg-mint-light/65 p-3 text-center sm:p-5 sm:text-left"
                   >
-                    <p className="font-heading text-3xl font-bold text-teal-dark sm:text-4xl">
+                    <p className="font-heading text-xl font-bold text-teal-dark sm:text-3xl lg:text-4xl">
                       {stat.value}
                     </p>
-                    <p className="mt-1.5 text-sm font-medium leading-snug text-ink/80">
+                    <p className="mt-1 text-[11px] font-medium leading-snug text-ink/80 sm:mt-1.5 sm:text-sm">
                       {stat.label}
                     </p>
                   </div>
@@ -126,11 +126,14 @@ export default function MeetDoctors({ lang, t }) {
             </span>
           </div>
 
-          <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
+          <div className="no-scrollbar mx-auto flex max-w-4xl snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:pb-0">
             {t.about.specialists.map((doc) => {
               const isFlipped = Boolean(flippedCards[doc.id]);
               return (
-                <div key={doc.id} className="perspective-1000">
+                <div
+                  key={doc.id}
+                  className="perspective-1000 w-[82vw] shrink-0 snap-start md:w-auto"
+                >
                   <button
                     type="button"
                     onClick={() => toggleCard(doc.id)}

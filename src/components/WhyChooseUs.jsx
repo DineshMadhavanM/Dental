@@ -77,27 +77,27 @@ export default function WhyChooseUs({ lang, t }) {
         </div>
 
         <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7 lg:gap-6">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-7 lg:gap-6">
             {t.whyUs.items.map((item, idx) => (
               <div
                 key={item.number}
                 ref={(el) => {
                   itemsRef.current[idx] = el;
                 }}
-                className="rounded-3xl border border-white/12 bg-white/5 p-6 backdrop-blur-xs sm:p-8"
+                className="rounded-2xl border border-white/12 bg-white/5 p-4 backdrop-blur-xs sm:rounded-3xl sm:p-8"
               >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold-accent text-sm font-bold text-teal-dark">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold-accent text-xs font-bold text-teal-dark sm:h-11 sm:w-11 sm:text-sm">
                   {item.number}
                 </span>
                 {item.tag && (
-                  <p className="mt-4 text-xs font-semibold tracking-wider text-gold-accent uppercase">
+                  <p className="mt-3 text-[10px] font-semibold tracking-wider text-gold-accent uppercase sm:mt-4 sm:text-xs">
                     {item.tag}
                   </p>
                 )}
-                <h3 className="font-heading mt-2 text-xl font-bold text-white sm:text-2xl">
+                <h3 className="font-heading mt-1.5 text-base font-bold text-white sm:mt-2 sm:text-2xl">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-white/80 sm:text-lg">
+                <p className="mt-2 text-xs leading-relaxed text-white/80 sm:mt-3 sm:text-base lg:text-lg">
                   {item.description}
                 </p>
               </div>

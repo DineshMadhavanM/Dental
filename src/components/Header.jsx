@@ -91,7 +91,8 @@ export default function Header({ lang, onToggleLang, t, onOpenWhatsApp }) {
                     : 'text-teal-dark hover:text-teal-primary'
                 }`}
               >
-                English
+                <span className="sm:hidden">EN</span>
+                <span className="hidden sm:inline">English</span>
               </button>
               <span className="px-0.5 text-teal-primary/40" aria-hidden="true">
                 |

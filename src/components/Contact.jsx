@@ -80,22 +80,23 @@ export default function Contact({ lang, t, onOpenWhatsApp }) {
 
           {/* Clinic Details & Actions */}
           <div className="lg:col-span-8">
-            <dl className="grid gap-4 sm:grid-cols-2">
-              {details.map((item) => {
+            <dl className="grid grid-cols-2 gap-2.5 sm:gap-4">
+              {details.map((item, idx) => {
                 const Icon = item.icon;
+                const spanFullOnMobile = idx === 1 ? 'col-span-2 sm:col-span-1' : '';
                 return (
                   <div
                     key={item.label}
-                    className="flex items-start gap-3 rounded-2xl bg-mint-light/50 p-4"
+                    className={`flex items-start gap-2.5 rounded-2xl bg-mint-light/50 p-3 sm:gap-3 sm:p-4 ${spanFullOnMobile}`}
                   >
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-teal-primary shadow-xs">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-teal-primary shadow-xs sm:h-9 sm:w-9">
                       <Icon className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <dt className="text-xs font-semibold tracking-wide text-teal-primary uppercase">
+                      <dt className="text-[10px] font-semibold tracking-wide text-teal-primary uppercase sm:text-xs">
                         {item.label}
                       </dt>
-                      <dd className="mt-1 wrap-break-word text-sm font-medium text-ink sm:text-base">
+                      <dd className="mt-0.5 wrap-break-word text-xs font-medium text-ink sm:mt-1 sm:text-base">
                         {item.value}
                       </dd>
                     </div>

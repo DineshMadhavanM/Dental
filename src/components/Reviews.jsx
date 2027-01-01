@@ -336,11 +336,11 @@ export default function Reviews({ lang, t }) {
                 </p>
               </div>
             ) : (
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0">
                 {[...reviews].reverse().map((item) => (
                   <article
                     key={item.id}
-                    className="flex flex-col justify-between rounded-3xl border border-teal-primary/12 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+                    className="flex w-[82vw] shrink-0 snap-start flex-col justify-between rounded-3xl border border-teal-primary/12 bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:w-auto sm:p-6"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
