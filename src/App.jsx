@@ -7,6 +7,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
 import Services from './components/Services';
+import MeetDoctors from './components/MeetDoctors';
 import WhyChooseUs from './components/WhyChooseUs';
 import Reviews from './components/Reviews';
 import Contact from './components/Contact';
@@ -116,8 +117,9 @@ export default function App() {
 
       <main>
         <Hero lang={lang} t={t} onOpenWhatsApp={handleToggleWhatsApp} />
-        <Services lang={lang} t={t} onEnquireService={handleEnquireService} />
         <About lang={lang} t={t} />
+        <Services lang={lang} t={t} onEnquireService={handleEnquireService} />
+        <MeetDoctors lang={lang} t={t} />
         <WhyChooseUs lang={lang} t={t} />
         <Reviews lang={lang} t={t} />
         <Contact lang={lang} t={t} onOpenWhatsApp={handleToggleWhatsApp} />
