@@ -60,8 +60,8 @@ export default function Contact({ lang, t, onOpenWhatsApp }) {
         <div className="grid gap-6 rounded-3xl border border-teal-primary/12 bg-white p-5 shadow-lg shadow-teal-primary/5 sm:gap-8 sm:p-10 lg:grid-cols-12 lg:items-center">
           {/* Doctor Portrait Card */}
           <div className="lg:col-span-4">
-            <div className="mx-auto flex max-w-75 flex-col items-center rounded-3xl border border-teal-primary/15 bg-linear-to-b from-mint-light to-white p-6 text-center shadow-inner">
-              <div className="h-36 w-36 overflow-hidden rounded-full border-4 border-white shadow-md">
+            <div className="mx-auto flex items-center gap-4 rounded-3xl border border-teal-primary/15 bg-linear-to-b from-mint-light to-white p-4 text-left shadow-inner sm:max-w-75 sm:flex-col sm:p-6 sm:text-center">
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white shadow-md sm:h-36 sm:w-36">
                 <img
                   src={clinicConfig.media.doctorImage}
                   alt={clinicConfig.doctor}
@@ -69,12 +69,14 @@ export default function Contact({ lang, t, onOpenWhatsApp }) {
                   loading="lazy"
                 />
               </div>
-              <p className="font-heading mt-5 text-lg font-bold text-teal-dark">
-                {clinicConfig.doctor}
-              </p>
-              <p className="mt-1.5 text-sm font-medium text-teal-primary">
-                {clinicConfig.clinicName[lang]}
-              </p>
+              <div className="min-w-0">
+                <p className="font-heading text-base font-bold text-teal-dark sm:mt-4 sm:text-lg">
+                  {clinicConfig.doctor}
+                </p>
+                <p className="mt-1 text-xs font-medium text-teal-primary sm:mt-1.5 sm:text-sm">
+                  {clinicConfig.clinicName[lang]}
+                </p>
+              </div>
             </div>
           </div>
 
@@ -83,11 +85,16 @@ export default function Contact({ lang, t, onOpenWhatsApp }) {
             <dl className="grid grid-cols-2 gap-2.5 sm:gap-4">
               {details.map((item, idx) => {
                 const Icon = item.icon;
-                const spanFullOnMobile = idx === 1 ? 'col-span-2 sm:col-span-1' : '';
+                const spanClass =
+                  idx === 0 || idx === 1
+                    ? 'col-span-2 sm:col-span-1'
+                    : idx === 4
+                      ? 'col-span-2'
+                      : '';
                 return (
                   <div
                     key={item.label}
-                    className={`flex items-start gap-2.5 rounded-2xl bg-mint-light/50 p-3 sm:gap-3 sm:p-4 ${spanFullOnMobile}`}
+                    className={`flex items-start gap-3 rounded-2xl bg-mint-light/50 p-3.5 sm:p-4 ${spanClass}`}
                   >
                     <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-teal-primary shadow-xs sm:h-9 sm:w-9">
                       <Icon className="h-4 w-4" />
