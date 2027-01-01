@@ -33,6 +33,14 @@ export const clinicConfig = {
       seniors: '/images/age-seniors.jpg',
       together: '/images/age-together.jpg',
     },
+    serviceImages: {
+      checkup: '/images/service-checkup.jpg',
+      rct: '/images/service-rct.jpg',
+      braces: '/images/service-braces.jpg',
+      crowns: '/images/service-crowns.jpg',
+      whitening: '/images/service-whitening.jpg',
+      pediatric: '/images/service-pediatric.jpg',
+    },
   },
   placeholders: {
     clinicPhoto: {
