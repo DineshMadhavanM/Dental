@@ -156,7 +156,7 @@ export default function MeetDoctors({ lang, t }) {
 
           <div
             ref={specialistsTrackRef}
-            className="no-scrollbar touch-scroll-x mx-auto flex max-w-4xl snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:pb-0"
+            className="no-scrollbar touch-scroll-x mx-auto flex w-full min-w-0 max-w-4xl snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:pb-0"
           >
             {t.about.specialists.map((doc) => {
               const isFlipped = Boolean(flippedCards[doc.id]);

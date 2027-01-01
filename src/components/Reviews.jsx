@@ -161,7 +161,7 @@ export default function Reviews({ lang, t }) {
     <section
       id="reviews"
       ref={sectionRef}
-      className="bg-white py-16 sm:py-20 lg:py-24"
+      className="overflow-x-clip bg-white py-16 sm:py-20 lg:py-24"
       aria-labelledby="reviews-heading"
     >
       <div ref={contentRef} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -209,7 +209,7 @@ export default function Reviews({ lang, t }) {
           {/* Post a Review Form */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-3xl border border-teal-primary/12 bg-mint-light/45 p-5 shadow-sm sm:p-8 lg:col-span-5"
+            className="w-full min-w-0 rounded-3xl border border-teal-primary/12 bg-mint-light/45 p-5 shadow-sm sm:p-8 lg:col-span-5"
           >
             <h3 className="font-heading text-2xl font-bold text-teal-dark">
               {t.reviews.formTitle}
@@ -338,7 +338,7 @@ export default function Reviews({ lang, t }) {
           </form>
 
           {/* Submitted Reviews List */}
-          <div className="lg:col-span-7">
+          <div className="w-full min-w-0 lg:col-span-7">
             {reviews.length === 0 ? (
               <div className="flex min-h-72 flex-col items-center justify-center rounded-3xl border border-teal-primary/12 bg-mint-light/30 p-8 text-center">
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-teal-primary shadow-xs">
