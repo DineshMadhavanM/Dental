@@ -160,19 +160,17 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
 
     if (prefersReducedMotion) return;
 
-    if (centerPhotoRef.current) {
-      gsap.fromTo(
-        centerPhotoRef.current,
-        { scale: 0.96, opacity: 0.5 },
-        { scale: 1, opacity: 1, duration: 0.55, ease: 'power2.out' }
-      );
-    }
-
     if (rightColRef.current) {
       gsap.fromTo(
         rightColRef.current,
-        { y: 10, opacity: 0.4 },
-        { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' }
+        { y: 8, opacity: 0.5 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.35,
+          overwrite: 'auto',
+          ease: 'power2.out',
+        }
       );
     }
   }, [activeIndex]);
@@ -246,10 +244,10 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
                   alt={card.age}
                   loading="eager"
                   decoding="async"
-                  className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${
+                  className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-500 ease-out ${
                     index === activeIndex
-                      ? 'opacity-100'
-                      : 'pointer-events-none opacity-0'
+                      ? 'scale-100 opacity-100'
+                      : 'pointer-events-none scale-102 opacity-0'
                   }`}
                 />
               ))}
@@ -340,10 +338,10 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
                     alt={card.age}
                     loading="eager"
                     decoding="async"
-                    className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${
+                    className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-500 ease-out ${
                       index === activeIndex
-                        ? 'opacity-100'
-                        : 'pointer-events-none opacity-0'
+                        ? 'scale-100 opacity-100'
+                        : 'pointer-events-none scale-102 opacity-0'
                     }`}
                   />
                 ))}
