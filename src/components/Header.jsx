@@ -19,18 +19,18 @@ export default function Header({ lang, onToggleLang, t, onOpenWhatsApp }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3.5 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-360 rounded-full border border-teal-primary/12 bg-white/95 px-3.5 py-2.5 shadow-xl shadow-teal-dark/8 backdrop-blur-md sm:px-8 sm:py-4">
-        <div className="flex items-center justify-between gap-2 sm:gap-4">
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5 lg:px-6">
+      <div className="mx-auto max-w-360 rounded-full border border-teal-primary/12 bg-white/95 px-3.5 py-2.5 shadow-xl shadow-teal-dark/8 backdrop-blur-md sm:px-6 sm:py-3">
+        <div className="flex items-center justify-between gap-2 sm:gap-3">
           {/* Brand */}
           <a
             href="#home"
-            className="flex min-w-0 items-center gap-2 text-teal-dark focus:outline-none sm:gap-3.5"
+            className="flex min-w-0 items-center gap-2 text-teal-dark focus:outline-none sm:gap-2.5"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mint-light text-teal-primary shadow-xs sm:h-12 sm:w-12">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mint-light text-teal-primary shadow-xs sm:h-10 sm:w-10">
               <svg
                 viewBox="0 0 32 32"
-                className="h-5 w-5 sm:h-6.5 sm:w-6.5"
+                className="h-5 w-5"
                 fill="none"
                 aria-hidden="true"
               >
@@ -44,7 +44,7 @@ export default function Header({ lang, onToggleLang, t, onOpenWhatsApp }) {
                 <circle cx="20.5" cy="11.5" r="1.5" fill="#e5834b" />
               </svg>
             </span>
-            <span className="font-heading truncate text-sm font-bold tracking-tight sm:text-xl lg:text-2xl">
+            <span className="font-heading truncate text-sm font-bold tracking-tight sm:text-base xl:text-lg">
               <span className="sm:hidden">
                 {lang === 'ta' ? 'ஹரி டென்டல்' : 'Hari Dental'}
               </span>
@@ -57,13 +57,13 @@ export default function Header({ lang, onToggleLang, t, onOpenWhatsApp }) {
           {/* Desktop Nav */}
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-5 2xl:gap-7 xl:flex"
+            className="hidden items-center gap-4 2xl:gap-6 xl:flex"
           >
             {navItems.map((item, idx) => (
               <a
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap py-1 text-base font-semibold transition-colors ${
+                className={`whitespace-nowrap py-1 text-sm font-semibold transition-colors ${
                   idx === 0
                     ? 'border-b-2 border-teal-primary text-teal-primary'
                     : 'text-ink/80 hover:text-teal-primary'
@@ -75,17 +75,17 @@ export default function Header({ lang, onToggleLang, t, onOpenWhatsApp }) {
           </nav>
 
           {/* Right Controls */}
-          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3.5">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             {/* Language Toggle */}
             <div
               role="group"
               aria-label="Language switch"
-              className="inline-flex items-center rounded-full border border-teal-primary/20 bg-mint-light p-0.5 text-[11px] font-semibold sm:p-1 sm:text-sm"
+              className="inline-flex items-center rounded-full border border-teal-primary/20 bg-mint-light p-0.5 text-[11px] font-semibold sm:text-xs"
             >
               <button
                 type="button"
                 onClick={() => onToggleLang('en')}
-                className={`cursor-pointer rounded-full px-2.5 py-1 transition-all active:scale-95 sm:px-3.5 sm:py-1.5 ${
+                className={`cursor-pointer rounded-full px-2.5 py-1 transition-all active:scale-95 sm:px-3 ${
                   lang === 'en'
                     ? 'bg-teal-primary text-white shadow-xs'
                     : 'text-teal-dark hover:text-teal-primary'
@@ -99,7 +99,7 @@ export default function Header({ lang, onToggleLang, t, onOpenWhatsApp }) {
               <button
                 type="button"
                 onClick={() => onToggleLang('ta')}
-                className={`cursor-pointer rounded-full px-2.5 py-1 transition-all active:scale-95 sm:px-3.5 sm:py-1.5 ${
+                className={`cursor-pointer rounded-full px-2.5 py-1 transition-all active:scale-95 sm:px-3 ${
                   lang === 'ta'
                     ? 'bg-teal-primary text-white shadow-xs'
                     : 'text-teal-dark hover:text-teal-primary'
@@ -113,9 +113,9 @@ export default function Header({ lang, onToggleLang, t, onOpenWhatsApp }) {
             <button
               type="button"
               onClick={onOpenWhatsApp}
-              className="hidden cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-teal-primary px-7 py-3 text-base font-semibold text-white shadow-md shadow-teal-primary/20 transition-all hover:bg-teal-dark lg:inline-flex"
+              className="hidden cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-teal-primary px-4 py-2 text-sm font-semibold text-white shadow-md shadow-teal-primary/20 transition-all hover:bg-teal-dark lg:inline-flex"
             >
-              <CalendarCheck className="h-5 w-5 text-gold-accent" />
+              <CalendarCheck className="h-4 w-4 text-gold-accent" />
               <span>{t.menu.book}</span>
             </button>
 

@@ -193,7 +193,7 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
     >
       <div
         ref={pinWrapperRef}
-        className="relative pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20"
+        className="relative pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-8 lg:pb-10"
       >
         {/* Subtle decorative radial glows */}
         <div
@@ -209,18 +209,18 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
         {activeCard.isGroupShowcase ? (
           /* "Together" Multi-Generational Centered Showcase */
           <div className="mx-auto max-w-5xl text-center">
-            <h2 className="font-heading text-3xl leading-[1.12] font-extrabold tracking-tight text-teal-primary sm:text-5xl lg:text-6xl">
+            <h2 className="font-heading text-3xl leading-[1.12] font-extrabold tracking-tight text-teal-primary sm:text-4xl lg:text-5xl">
               <span>{activeCard.headlineFirst} </span>
               <span className="text-gold-accent">
                 {activeCard.headlineAccent}
               </span>
             </h2>
 
-            <div className="mt-6 flex justify-center">
+            <div className="mt-4 flex justify-center">
               <button
                 type="button"
                 onClick={onOpenWhatsApp}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-teal-primary px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-teal-primary/20 transition-all hover:bg-teal-dark active:scale-95 sm:text-base"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-teal-primary px-7 py-3 text-sm font-semibold text-white shadow-md shadow-teal-primary/20 transition-all hover:bg-teal-dark active:scale-95 sm:text-base"
               >
                 <span>{t.hero.primaryCta}</span>
                 <ArrowRight className="h-4 w-4 text-gold-accent" />
@@ -229,12 +229,12 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
 
             <div
               ref={centerPhotoRef}
-              className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-[2.25rem] shadow-2xl shadow-teal-dark/15 ring-1 ring-white/80"
+              className="mx-auto mt-6 max-w-3xl overflow-hidden rounded-[2rem] shadow-2xl shadow-teal-dark/15 ring-1 ring-white/80"
             >
               <img
                 src={activeImage}
                 alt={activeCard.age}
-                className="aspect-video w-full object-cover object-top"
+                className="aspect-video max-h-[38vh] w-full object-cover object-top"
               />
             </div>
           </div>
@@ -363,7 +363,7 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
         )}
 
         {/* Bottom Floating Age Selector Pill Bar */}
-        <div className="mx-auto mt-10 max-w-4xl lg:mt-12">
+        <div className="mx-auto mt-7 max-w-4xl lg:mt-8">
           <div className="flex flex-wrap items-center justify-center gap-2 rounded-3xl border border-white/90 bg-white/90 p-2 shadow-xl shadow-teal-dark/10 backdrop-blur-md sm:flex-nowrap sm:justify-between sm:rounded-full sm:px-3 sm:py-2.5">
             {cards.map((card, index) => {
               const AgeIcon = ageIcons[card.id] || Smile;
