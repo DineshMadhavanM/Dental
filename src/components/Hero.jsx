@@ -224,7 +224,7 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
               <img
                 src={activeImage}
                 alt={activeCard.age}
-                className="aspect-16/9 w-full object-cover object-top"
+                className="aspect-video w-full object-cover object-top"
               />
             </div>
           </div>
