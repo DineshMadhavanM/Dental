@@ -116,8 +116,8 @@ export default function App() {
 
       <main>
         <Hero lang={lang} t={t} onOpenWhatsApp={handleToggleWhatsApp} />
-        <About lang={lang} t={t} />
         <Services lang={lang} t={t} onEnquireService={handleEnquireService} />
+        <About lang={lang} t={t} />
         <WhyChooseUs lang={lang} t={t} />
         <Reviews lang={lang} t={t} />
         <Contact lang={lang} t={t} onOpenWhatsApp={handleToggleWhatsApp} />

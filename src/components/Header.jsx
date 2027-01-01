@@ -7,8 +7,8 @@ export default function Header({ lang, onToggleLang, t, onOpenWhatsApp }) {
 
   const navItems = [
     { href: '#home', label: t.menu.home },
-    { href: '#about', label: t.menu.about },
     { href: '#services', label: t.menu.services },
+    { href: '#about', label: t.menu.about },
     { href: '#why-us', label: t.menu.whyUs },
     { href: '#reviews', label: t.menu.reviews },
     { href: '#contact', label: t.menu.contact },
