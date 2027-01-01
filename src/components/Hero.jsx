@@ -229,12 +229,12 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
 
             <div
               ref={centerPhotoRef}
-              className="mx-auto mt-6 max-w-3xl overflow-hidden rounded-4xl shadow-2xl shadow-teal-dark/15 ring-1 ring-white/80"
+              className="mx-auto mt-6 max-w-2xl overflow-hidden rounded-4xl shadow-2xl shadow-teal-dark/15 ring-1 ring-white/80"
             >
               <img
                 src={activeImage}
                 alt={activeCard.age}
-                className="aspect-video max-h-[38vh] w-full object-cover object-top"
+                className="aspect-video w-full object-cover object-center"
               />
             </div>
           </div>
