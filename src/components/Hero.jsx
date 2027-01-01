@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
   CalendarCheck,
@@ -12,6 +13,8 @@ import {
   HeartHandshake,
 } from 'lucide-react';
 import { clinicConfig } from '../config/clinic';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const ageIcons = {
   children: Baby,
@@ -30,6 +33,7 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
   const smilePathRef = useRef(null);
   const centerPhotoRef = useRef(null);
   const rightColRef = useRef(null);
+  const scrollTriggerRef = useRef(null);
 
   const cards = t.careByAge.cards;
   const [activeIndex, setActiveIndex] = useState(0);
@@ -38,13 +42,13 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
   const activeCard = cards[activeIndex] || cards[0];
   const activeImage = clinicConfig.media.ageImages[activeCard.id];
 
-  // Auto-cycle age showcase smoothly unless user interacted or reduced motion is preferred
+  // Auto-cycle on mobile/tablet (< 1024px) unless user interacted or reduced motion is preferred
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    if (prefersReducedMotion || isPaused) return;
+    if (prefersReducedMotion || isPaused || window.innerWidth >= 1024) return;
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % cards.length);
@@ -53,7 +57,7 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
     return () => window.clearInterval(timer);
   }, [cards.length, isPaused]);
 
-  // Initial Hero entrance animation
+  // Initial Hero entrance + Desktop ScrollTrigger age cycling
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
@@ -67,6 +71,8 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
       }
       return;
     }
+
+    const mm = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -110,8 +116,29 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
         );
     }, sectionRef);
 
-    return () => ctx.revert();
-  }, [lang]);
+    mm.add('(min-width: 1024px)', () => {
+      scrollTriggerRef.current = ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top 84px',
+        end: `+=${(cards.length - 1) * 420}`,
+        pin: true,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          const idx = Math.min(
+            cards.length - 1,
+            Math.round(self.progress * (cards.length - 1))
+          );
+          setActiveIndex((prev) => (prev !== idx ? idx : prev));
+        },
+      });
+    });
+
+    return () => {
+      mm.revert();
+      ctx.revert();
+      scrollTriggerRef.current = null;
+    };
+  }, [lang, cards.length]);
 
   // Smooth transition when switching age groups
   useEffect(() => {
@@ -141,6 +168,13 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
   const handleSelectAge = (index) => {
     setIsPaused(true);
     setActiveIndex(index);
+
+    const st = scrollTriggerRef.current;
+    if (st && window.innerWidth >= 1024) {
+      const targetScroll =
+        st.start + (index / (cards.length - 1)) * (st.end - st.start);
+      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+    }
   };
 
   return (

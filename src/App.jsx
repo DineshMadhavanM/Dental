@@ -5,7 +5,6 @@ import Lenis from 'lenis';
 import { content } from './data/content';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import CareByAge from './components/CareByAge';
 import About from './components/About';
 import Services from './components/Services';
 import WhyChooseUs from './components/WhyChooseUs';
@@ -115,7 +114,6 @@ export default function App() {
 
       <main>
         <Hero lang={lang} t={t} onOpenWhatsApp={handleToggleWhatsApp} />
-        <CareByAge lang={lang} t={t} />
         <About lang={lang} t={t} />
         <Services lang={lang} t={t} onEnquireService={handleEnquireService} />
         <WhyChooseUs lang={lang} t={t} />
