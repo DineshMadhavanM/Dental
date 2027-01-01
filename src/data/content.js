@@ -73,6 +73,20 @@ export const content = {
             'Geriatric Oral Care',
           ],
         },
+        {
+          id: 'together',
+          age: 'Together',
+          isGroupShowcase: true,
+          headlineFirst: 'Different Generations.',
+          headlineAccent: 'One Caring Place.',
+          // DRAFT - needs doctor approval
+          line: 'Complete multi-specialty dental care for every generation of your family.',
+          tags: [
+            'Children & Teens Care',
+            'Adults & Seniors Care',
+            'All Specialists Under One Roof',
+          ],
+        },
       ],
     },
     about: {
@@ -379,6 +393,20 @@ export const content = {
             'முழு செயற்கைப் பல்',
             'இம்ப்ளாண்ட் சிகிச்சை',
             'முதியோர் பல் பராமரிப்பு',
+          ],
+        },
+        {
+          id: 'together',
+          age: 'ஒன்றாக',
+          isGroupShowcase: true,
+          headlineFirst: 'அனைத்து தலைமுறைக்கும்.',
+          headlineAccent: 'ஒரே நம்பிக்கையான இடம்.',
+          // DRAFT - needs doctor approval
+          line: 'உங்கள் குடும்பத்தின் அனைத்து தலைமுறையினருக்கும் ஒரே இடத்தில் முழுமையான பல் மருத்துவம்.',
+          tags: [
+            'குழந்தைகள் & இளையோர் பராமரிப்பு',
+            'பெரியவர்கள் & முதியோர் பராமரிப்பு',
+            'அனைத்து சிறப்பு சிகிச்சைகளும் ஒரே இடத்தில்',
           ],
         },
       ],

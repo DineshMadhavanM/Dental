@@ -31,6 +31,7 @@ export const clinicConfig = {
       teens: '/images/age-teens.jpg',
       adults: '/images/age-adults.jpg',
       seniors: '/images/age-seniors.jpg',
+      together: '/images/age-together.jpg',
     },
   },
   placeholders: {

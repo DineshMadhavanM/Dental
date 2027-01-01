@@ -11,6 +11,7 @@ import {
   GraduationCap,
   Briefcase,
   HeartHandshake,
+  Users,
 } from 'lucide-react';
 import { clinicConfig } from '../config/clinic';
 
@@ -21,6 +22,7 @@ const ageIcons = {
   teens: GraduationCap,
   adults: Briefcase,
   seniors: HeartHandshake,
+  together: Users,
 };
 
 const highlightIcons = [Sparkles, ShieldCheck, Smile];
@@ -194,127 +196,161 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
       />
 
       <div className="relative mx-auto max-w-360 px-4 sm:px-6 lg:px-8">
-        {/* 3-Column Editorial Showcase: Left (Copy + CTAs) | Center (Age Portrait) | Right (Age Highlights) */}
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
-          {/* Left Column */}
-          <div className="text-center lg:col-span-4 lg:text-left">
-            <h1
-              ref={headingRef}
-              className="font-heading text-4xl leading-[1.08] font-extrabold tracking-tight text-teal-dark sm:text-5xl xl:text-[3.5rem]"
-            >
-              {t.hero.headline.includes(',') ? (
-                <>
-                  <span>{t.hero.headline.split(',')[0]},</span>
-                  <br />
-                  <span className="text-gold-accent">
-                    {t.hero.headline.split(',').slice(1).join(',')}
-                  </span>
-                </>
-              ) : (
-                t.hero.headline
-              )}
-            </h1>
+        {activeCard.isGroupShowcase ? (
+          /* "Together" Multi-Generational Centered Showcase */
+          <div className="mx-auto max-w-5xl text-center">
+            <h2 className="font-heading text-3xl leading-[1.12] font-extrabold tracking-tight text-teal-primary sm:text-5xl lg:text-6xl">
+              <span>{activeCard.headlineFirst} </span>
+              <span className="text-gold-accent">
+                {activeCard.headlineAccent}
+              </span>
+            </h2>
 
-            {/* Self-drawing smile curve */}
-            <div
-              className="mx-auto mt-3 flex justify-center sm:mt-4 lg:mx-0 lg:justify-start"
-              aria-hidden="true"
-            >
-              <svg
-                viewBox="0 0 260 44"
-                className="h-8 w-44 sm:h-10 sm:w-56"
-                fill="none"
-              >
-                <path
-                  ref={smilePathRef}
-                  d="M16 10 C 74 42, 186 42, 244 10"
-                  stroke="#e5834b"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
-
-            <p
-              ref={subtextRef}
-              className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink/85 sm:text-lg lg:mx-0"
-            >
-              {t.hero.subtext}
-            </p>
-
-            <div
-              ref={actionsRef}
-              className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-3.5 lg:justify-start"
-            >
+            <div className="mt-6 flex justify-center">
               <button
                 type="button"
                 onClick={onOpenWhatsApp}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-teal-primary px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-teal-primary/20 transition-all hover:bg-teal-dark active:scale-95 sm:w-auto sm:text-base"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-teal-primary px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-teal-primary/20 transition-all hover:bg-teal-dark active:scale-95 sm:text-base"
               >
-                <CalendarCheck className="h-4 w-4 text-gold-accent" />
                 <span>{t.hero.primaryCta}</span>
+                <ArrowRight className="h-4 w-4 text-gold-accent" />
               </button>
-
-              <a
-                href="#services"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-teal-primary/30 bg-white/80 px-6 py-3.5 text-sm font-semibold text-teal-dark shadow-xs transition-all hover:border-teal-primary hover:bg-white active:scale-95 sm:w-auto sm:text-base"
-              >
-                <span>{t.hero.secondaryCta}</span>
-                <ArrowRight className="h-4 w-4 text-teal-primary" />
-              </a>
             </div>
-          </div>
 
-          {/* Center Column: Active Age Smiling Portrait */}
-          <div className="lg:col-span-5">
             <div
               ref={centerPhotoRef}
-              className="relative mx-auto max-w-md overflow-hidden rounded-[2.25rem] shadow-2xl shadow-teal-dark/15 ring-1 ring-white/80 lg:max-w-lg"
+              className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-[2.25rem] shadow-2xl shadow-teal-dark/15 ring-1 ring-white/80"
             >
               <img
                 src={activeImage}
                 alt={activeCard.age}
-                className="aspect-4/3 w-full object-cover object-top"
+                className="aspect-16/9 w-full object-cover object-top"
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-teal-dark/25 to-transparent" />
-              <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-white/95 px-3.5 py-1 text-xs font-semibold text-teal-dark shadow-sm backdrop-blur-xs">
-                {clinicConfig.locationShort[lang]}
-              </span>
             </div>
           </div>
+        ) : (
+          /* 3-Column Editorial Showcase: Left (Copy + CTAs) | Center (Age Portrait) | Right (Age Highlights) */
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
+            {/* Left Column */}
+            <div className="text-center lg:col-span-4 lg:text-left">
+              <h1
+                ref={headingRef}
+                className="font-heading text-4xl leading-[1.08] font-extrabold tracking-tight text-teal-dark sm:text-5xl xl:text-[3.5rem]"
+              >
+                {t.hero.headline.includes(',') ? (
+                  <>
+                    <span>{t.hero.headline.split(',')[0]},</span>
+                    <br />
+                    <span className="text-gold-accent">
+                      {t.hero.headline.split(',').slice(1).join(',')}
+                    </span>
+                  </>
+                ) : (
+                  t.hero.headline
+                )}
+              </h1>
 
-          {/* Right Column: Active Age Title, Line & 3 Clinical Highlights */}
-          <div
-            ref={rightColRef}
-            className="rounded-3xl border border-white/80 bg-white/60 p-6 text-center shadow-sm backdrop-blur-sm lg:col-span-3 lg:border-0 lg:bg-transparent lg:p-0 lg:pl-4 lg:text-left lg:shadow-none lg:backdrop-blur-none"
-          >
-            <h2 className="font-heading text-2xl font-bold text-teal-primary sm:text-3xl lg:text-4xl">
-              {activeCard.age}
-            </h2>
-            <p className="mt-2 text-base leading-snug font-semibold text-teal-dark sm:text-lg">
-              {activeCard.line}
-            </p>
+              {/* Self-drawing smile curve */}
+              <div
+                className="mx-auto mt-3 flex justify-center sm:mt-4 lg:mx-0 lg:justify-start"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 260 44"
+                  className="h-8 w-44 sm:h-10 sm:w-56"
+                  fill="none"
+                >
+                  <path
+                    ref={smilePathRef}
+                    d="M16 10 C 74 42, 186 42, 244 10"
+                    stroke="#e5834b"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
 
-            {activeCard.tags && (
-              <ul className="mt-5 space-y-3 text-left">
-                {activeCard.tags.map((tag, idx) => {
-                  const Icon = highlightIcons[idx % highlightIcons.length];
-                  return (
-                    <li
-                      key={tag}
-                      className="flex items-center justify-center gap-3 text-sm font-medium text-ink/90 sm:text-base lg:justify-start"
-                    >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-teal-primary shadow-2xs">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <span>{tag}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+              <p
+                ref={subtextRef}
+                className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-ink/85 sm:text-lg lg:mx-0"
+              >
+                {t.hero.subtext}
+              </p>
+
+              <div
+                ref={actionsRef}
+                className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-3.5 lg:justify-start"
+              >
+                <button
+                  type="button"
+                  onClick={onOpenWhatsApp}
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-teal-primary px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-teal-primary/20 transition-all hover:bg-teal-dark active:scale-95 sm:w-auto sm:text-base"
+                >
+                  <CalendarCheck className="h-4 w-4 text-gold-accent" />
+                  <span>{t.hero.primaryCta}</span>
+                </button>
+
+                <a
+                  href="#services"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-teal-primary/30 bg-white/80 px-6 py-3.5 text-sm font-semibold text-teal-dark shadow-xs transition-all hover:border-teal-primary hover:bg-white active:scale-95 sm:w-auto sm:text-base"
+                >
+                  <span>{t.hero.secondaryCta}</span>
+                  <ArrowRight className="h-4 w-4 text-teal-primary" />
+                </a>
+              </div>
+            </div>
+
+            {/* Center Column: Active Age Smiling Portrait */}
+            <div className="lg:col-span-5">
+              <div
+                ref={centerPhotoRef}
+                className="relative mx-auto max-w-md overflow-hidden rounded-[2.25rem] shadow-2xl shadow-teal-dark/15 ring-1 ring-white/80 lg:max-w-lg"
+              >
+                <img
+                  src={activeImage}
+                  alt={activeCard.age}
+                  className="aspect-4/3 w-full object-cover object-top"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-teal-dark/25 to-transparent" />
+                <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-white/95 px-3.5 py-1 text-xs font-semibold text-teal-dark shadow-sm backdrop-blur-xs">
+                  {clinicConfig.locationShort[lang]}
+                </span>
+              </div>
+            </div>
+
+            {/* Right Column: Active Age Title, Line & 3 Clinical Highlights */}
+            <div
+              ref={rightColRef}
+              className="rounded-3xl border border-white/80 bg-white/60 p-6 text-center shadow-sm backdrop-blur-sm lg:col-span-3 lg:border-0 lg:bg-transparent lg:p-0 lg:pl-4 lg:text-left lg:shadow-none lg:backdrop-blur-none"
+            >
+              <h2 className="font-heading text-2xl font-bold text-teal-primary sm:text-3xl lg:text-4xl">
+                {activeCard.age}
+              </h2>
+              <p className="mt-2 text-base leading-snug font-semibold text-teal-dark sm:text-lg">
+                {activeCard.line}
+              </p>
+
+              {activeCard.tags && (
+                <ul className="mt-5 space-y-3 text-left">
+                  {activeCard.tags.map((tag, idx) => {
+                    const Icon = highlightIcons[idx % highlightIcons.length];
+                    return (
+                      <li
+                        key={tag}
+                        className="flex items-center justify-center gap-3 text-sm font-medium text-ink/90 sm:text-base lg:justify-start"
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-teal-primary shadow-2xs">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span>{tag}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Bottom Floating Age Selector Pill Bar */}
         <div className="mx-auto mt-10 max-w-4xl lg:mt-12">
