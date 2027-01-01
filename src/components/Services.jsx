@@ -24,6 +24,7 @@ const serviceIcons = [
 
 export default function Services({ lang, t, onEnquireService }) {
   const sectionRef = useRef(null);
+  const pinWrapperRef = useRef(null);
   const trackRef = useRef(null);
 
   useEffect(() => {
@@ -36,9 +37,9 @@ export default function Services({ lang, t, onEnquireService }) {
     const mm = gsap.matchMedia();
 
     mm.add('(min-width: 1024px)', () => {
-      const section = sectionRef.current;
+      const pinEl = pinWrapperRef.current;
       const track = trackRef.current;
-      if (!section || !track) return;
+      if (!pinEl || !track) return;
 
       gsap.set(track, { x: 0 });
 
@@ -52,7 +53,7 @@ export default function Services({ lang, t, onEnquireService }) {
         ease: 'none',
         force3D: true,
         scrollTrigger: {
-          trigger: section,
+          trigger: pinEl,
           start: 'top 80px',
           end: () => `+=${getScrollAmount()}`,
           pin: true,
@@ -94,7 +95,8 @@ export default function Services({ lang, t, onEnquireService }) {
       ref={sectionRef}
       className="overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div ref={pinWrapperRef}>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 max-w-3xl lg:mb-14">
           <h2 className="font-heading text-3xl font-bold text-teal-dark sm:text-4xl lg:text-5xl">
             {t.services.title}
@@ -161,6 +163,7 @@ export default function Services({ lang, t, onEnquireService }) {
             </article>
           );
         })}
+        </div>
       </div>
     </section>
   );

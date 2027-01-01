@@ -29,6 +29,7 @@ const highlightIcons = [Sparkles, ShieldCheck, Smile];
 
 export default function Hero({ lang, t, onOpenWhatsApp }) {
   const sectionRef = useRef(null);
+  const pinWrapperRef = useRef(null);
   const headingRef = useRef(null);
   const subtextRef = useRef(null);
   const actionsRef = useRef(null);
@@ -119,8 +120,9 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
     }, sectionRef);
 
     mm.add('(min-width: 1024px)', () => {
+      if (!pinWrapperRef.current) return;
       scrollTriggerRef.current = ScrollTrigger.create({
-        trigger: sectionRef.current,
+        trigger: pinWrapperRef.current,
         start: 'top 84px',
         end: `+=${(cards.length - 1) * 420}`,
         pin: true,
@@ -183,19 +185,23 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
     <section
       id="home"
       ref={sectionRef}
-      className="relative overflow-hidden bg-linear-to-br from-peach-soft via-mint-light to-lavender-soft pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20"
+      className="relative overflow-hidden bg-linear-to-br from-peach-soft via-mint-light to-lavender-soft"
     >
-      {/* Subtle decorative radial glows */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-teal-primary/6 blur-3xl sm:h-96 sm:w-96"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-gold-accent/12 blur-3xl"
-      />
+        ref={pinWrapperRef}
+        className="relative pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20"
+      >
+        {/* Subtle decorative radial glows */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-teal-primary/6 blur-3xl sm:h-96 sm:w-96"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-gold-accent/12 blur-3xl"
+        />
 
-      <div className="relative mx-auto max-w-360 px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-360 px-4 sm:px-6 lg:px-8">
         {activeCard.isGroupShowcase ? (
           /* "Together" Multi-Generational Centered Showcase */
           <div className="mx-auto max-w-5xl text-center">
@@ -379,6 +385,7 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
               );
             })}
           </div>
+        </div>
         </div>
       </div>
     </section>
