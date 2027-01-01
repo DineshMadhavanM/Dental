@@ -95,7 +95,7 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
     <section
       id="home"
       ref={sectionRef}
-      className="relative overflow-hidden bg-linear-to-b from-mint-light via-mint-light/60 to-white py-16 sm:py-24 lg:py-28"
+      className="relative overflow-hidden bg-linear-to-br from-peach-soft via-mint-light to-lavender-soft py-16 sm:py-24 lg:py-28"
     >
       {/* Subtle decorative backdrop */}
       <div
@@ -121,9 +121,19 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
 
           <h1
             ref={headingRef}
-            className="font-heading mx-auto max-w-2xl text-4xl leading-[1.1] font-bold tracking-tight text-teal-dark sm:text-6xl lg:mx-0 lg:text-6xl xl:text-[4.25rem]"
+            className="font-heading mx-auto max-w-2xl text-4xl leading-[1.1] font-extrabold tracking-tight text-teal-dark sm:text-6xl lg:mx-0 lg:text-6xl xl:text-[4.25rem]"
           >
-            {t.hero.headline}
+            {t.hero.headline.includes(',') ? (
+              <>
+                <span>{t.hero.headline.split(',')[0]},</span>
+                <br />
+                <span className="text-gold-accent">
+                  {t.hero.headline.split(',').slice(1).join(',')}
+                </span>
+              </>
+            ) : (
+              t.hero.headline
+            )}
           </h1>
 
           {/* Self-drawing smile curve */}
@@ -139,7 +149,7 @@ export default function Hero({ lang, t, onOpenWhatsApp }) {
               <path
                 ref={smilePathRef}
                 d="M16 10 C 74 42, 186 42, 244 10"
-                stroke="#c9a45c"
+                stroke="#e5834b"
                 strokeWidth="4"
                 strokeLinecap="round"
               />

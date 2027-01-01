@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-teal-primary: #0f766e;
-  --color-teal-dark: #083f3c;
-  --color-mint-light: #eef8f6;
-  --color-gold-accent: #c9a45c;
-  --color-ink: #1e293b;
+  --color-teal-primary: #522d6d;
+  --color-teal-dark: #2c1d3d;
+  --color-mint-light: #faf5fc;
+  --color-gold-accent: #e5834b;
+  --color-ink: #2b2438;
+  --color-peach-soft: #fdf0e6;
+  --color-lavender-soft: #efeaf6;
 
-  --font-en-heading: "Playfair Display", Georgia, serif;
-  --font-en-body: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-ta-heading: "Noto Serif Tamil", "Playfair Display", serif;
-  --font-ta-body: "Noto Sans Tamil", "Manrope", sans-serif;
+  --font-en-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-en-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-ta-heading: "Noto Sans Tamil", "Plus Jakarta Sans", sans-serif;
+  --font-ta-body: "Noto Sans Tamil", "DM Sans", sans-serif;
 }
 
 @layer base {
@@ -41,8 +43,8 @@
   }
 
   body ::selection {
-    background-color: rgb(15 118 110 / 0.15);
-    color: #083f3c;
+    background-color: rgb(82 45 109 / 0.16);
+    color: #2c1d3d;
   }
 
   html[lang="en"] body {

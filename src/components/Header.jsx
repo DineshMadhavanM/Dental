@@ -40,8 +40,8 @@ export default function Header({ lang, onToggleLang, t, onOpenWhatsApp }) {
                   strokeWidth="2.4"
                   strokeLinecap="round"
                 />
-                <circle cx="11.5" cy="11.5" r="1.5" fill="#c9a45c" />
-                <circle cx="20.5" cy="11.5" r="1.5" fill="#c9a45c" />
+                <circle cx="11.5" cy="11.5" r="1.5" fill="#e5834b" />
+                <circle cx="20.5" cy="11.5" r="1.5" fill="#e5834b" />
               </svg>
             </span>
             <span className="font-heading truncate text-sm font-bold tracking-tight sm:text-xl lg:text-2xl">
