@@ -13,7 +13,12 @@ export default function Footer({ lang, t }) {
         <p className="mt-3 text-xs font-medium tracking-wide text-gold-accent/90 sm:text-sm">
           {t.footer.clinicalNote}
         </p>
-        <p className="mt-6 text-sm text-white/65">
+        {t.footer.disclaimer && (
+          <p className="mx-auto mt-4 max-w-2xl text-xs leading-relaxed text-white/60">
+            {t.footer.disclaimer}
+          </p>
+        )}
+        <p className="mt-4 text-sm text-white/65">
           {t.footer.copyright}
         </p>
       </div>

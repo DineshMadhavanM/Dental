@@ -20,7 +20,7 @@ export const content = {
       primaryCta: 'Book an Appointment',
       secondaryCta: 'View Our Treatments',
       highlights: [
-        'Pain-Free Dentistry',
+        'Comfort-Focused Dentistry',
         'Digital Diagnostics',
         'Autoclave Sterilization',
       ],
@@ -242,7 +242,7 @@ export const content = {
         {
           number: '03',
           title: 'Patient Comfort First',
-          tag: 'Pain-Free Protocols',
+          tag: 'Gentle, Comfort-Focused Care',
           description:
             'Careful, gentle procedures designed to minimize pain and anxiety.',
         },
@@ -352,7 +352,9 @@ export const content = {
     footer: {
       tagline: 'Caring for your smile, every step of the way.',
       clinicalNote:
-        'Preventive Dentistry • Root Canal (RCT) • Implants & Crowns • Braces & Aligners • Pediatric Dental Care',
+        'Dental Clinic in Periyakulam • Preventive Dentistry • Root Canal (RCT) • Implants & Crowns • Braces & Aligners • Pediatric Care',
+      disclaimer:
+        'Medical Disclaimer: Content on this website is for general patient education and does not replace an in-person dental examination and diagnosis.',
       copyright:
         '© 2026 Hari Multi Specialty Dental Clinic. All rights reserved.',
     },
@@ -375,7 +377,7 @@ export const content = {
       primaryCta: 'முன்பதிவு செய்யவும்',
       secondaryCta: 'சிகிச்சைகளைப் பார்க்க',
       highlights: [
-        'வலியில்லா பல் சிகிச்சை',
+        'மென்மையான பல் சிகிச்சை',
         'டிஜிட்டல் பரிசோதனை',
         'முழுமையான கிருமி நீக்கம்',
       ],
@@ -600,7 +602,7 @@ export const content = {
         {
           number: '03',
           title: 'மென்மையான சிகிச்சை',
-          tag: 'வலியில்லா நவீன முறைகள்',
+          tag: 'பயமில்லாத நவீன பராமரிப்பு',
           description:
             'வலி மற்றும் பயத்தைக் குறைக்கும் வகையில் பொறுமையாகவும் கனிவாகவும் அளிக்கப்படும் சிகிச்சை.',
         },
@@ -711,7 +713,9 @@ export const content = {
     footer: {
       tagline: 'உங்கள் புன்னகையைப் பாதுகாக்கும் நம்பிக்கையான பல் மருத்துவ சேவை.',
       clinicalNote:
-        'தடுப்பு பல் மருத்துவம் • வேர் சிகிச்சை (RCT) • இம்ப்ளாண்ட்ஸ் & கேப்ஸ் • பல் சீரமைப்பு • குழந்தைகள் பல் பராமரிப்பு',
+        'பெரியகுளம் பல் மருத்துவமனை • தடுப்பு பல் மருத்துவம் • வேர் சிகிச்சை (RCT) • இம்ப்ளாண்ட்ஸ் & கேப்ஸ் • பல் சீரமைப்பு • குழந்தைகள் பல் பராமரிப்பு',
+      disclaimer:
+        'மருத்துவ அறிவிப்பு: இந்த இணையதளத்தில் உள்ள தகவல்கள் பொதுவான விழிப்புணர்வுக்காக மட்டுமே; நேரில் மருத்துவர் பரிசோதனைக்கு மாற்றாகாது.',
       copyright:
         '© 2026 ஹரி மல்டி ஸ்பெஷாலிட்டி டென்டல் கிளினிக். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.',
     },
